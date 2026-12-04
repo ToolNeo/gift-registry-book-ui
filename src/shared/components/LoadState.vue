@@ -18,16 +18,33 @@ const { t } = useI18n()
   <div v-if="loading" class="load-state" role="status" :aria-label="t('common.loading')">
     <a-spin />
   </div>
-  <a-result v-else-if="error" status="error" :title="t('common.error')" :sub-title="error"
+  <a-result
+    v-else-if="error"
+    class="load-result"
+    role="alert"
+    status="error"
+    :title="t('common.error')"
+    :sub-title="error"
     ><template #extra
       ><a-button @click="emit('retry')">{{ t('common.retry') }}</a-button></template
     ></a-result
-  ><a-empty v-else-if="empty" :description="t('common.empty')" /><slot v-else />
+  ><a-empty
+    v-else-if="empty"
+    class="load-empty"
+    :image="AEmpty.PRESENTED_IMAGE_SIMPLE"
+    :description="t('common.empty')"
+  /><slot v-else />
 </template>
 <style scoped>
 .load-state {
   display: grid;
-  min-height: 180px;
+  min-height: 220px;
   place-items: center;
+}
+.load-result {
+  padding: var(--space-8) var(--space-4);
+}
+.load-empty {
+  margin-block: var(--space-8);
 }
 </style>

@@ -36,30 +36,36 @@ const selected = ref<SystemRecord>()
 <style scoped>
 .dictionary-workspace {
   display: grid;
-  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+  gap: var(--space-6);
 }
 .dictionary-workspace aside {
-  border-right: 1px solid var(--border-color, #f0f0f0);
-  padding-right: 16px;
+  min-width: 0;
+  border-right: 1px solid var(--color-border);
+  padding-right: var(--space-6);
 }
 .dictionary-workspace section {
   min-width: 0;
 }
 .dictionary-summary {
-  padding: 12px 20px;
-  background: #f2f2f2;
-  color: #595959;
-  margin-bottom: 8px;
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 0 var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: var(--text-small);
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
-@media (width <= 900px) {
+@media (width <= 960px) {
   .dictionary-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
   .dictionary-workspace aside {
-    padding-right: 0;
+    padding: 0 0 var(--space-6);
     border-right: 0;
+    border-bottom: 1px solid var(--color-border);
   }
 }
 </style>

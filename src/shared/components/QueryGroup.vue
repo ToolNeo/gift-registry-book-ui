@@ -64,7 +64,12 @@ function add() {
             type="text"
             danger
             :disabled="terms.length < 2"
-            :aria-label="t('system.removeQueryCondition', { group: path[0]! + 1, row: index + 1 })"
+            :aria-label="
+              t('system.removeQueryCondition', {
+                group: path[0]! + 1,
+                row: index + 1,
+              })
+            "
             @click="remove(index)"
             ><template #icon><minus-outlined /></template
           ></a-button>
@@ -123,16 +128,18 @@ function add() {
 }
 .query-nested-group {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) 24px;
+  grid-template-columns: 90px minmax(0, 1fr) 36px;
   align-items: start;
   gap: var(--space-4);
   padding: var(--space-4);
-  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-border);
+  background: var(--color-surface-secondary);
+  border-radius: var(--radius);
 }
 .query-nested-group > .query-row-label {
   display: flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 36px;
 }
 @container query-group (max-width: 519px) {
   .query-nested-group {

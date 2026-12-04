@@ -357,6 +357,7 @@ async function copyDisplay() {
         <a-space wrap>
           <a-button
             v-if="canSave"
+            :type="event ? 'default' : 'primary'"
             :disabled="locked || !entitlement.canCreateEvent.value"
             @click="config.openEvent(true)"
             >{{ t('gift.newEvent') }}</a-button
@@ -420,9 +421,7 @@ async function copyDisplay() {
           </div>
           <gift-quota-notice
             :usage="entitlement.usage.data.value"
-            :error="
-              entitlement.usage.error.value || entitlement.membership.error
-            "
+            :error="entitlement.usage.error.value || entitlement.membership.error"
             :loading="entitlement.usage.loading.value"
             :center-path="entitlement.membership.centerPath"
             :advanced="entitlement.membership.unlimited"
@@ -432,6 +431,28 @@ async function copyDisplay() {
               router.push(entitlement.membership.centerPath)
             "
           />
+          <div v-if="event" class="gift-statistics">
+            <div
+              v-for="statistic in statistics"
+              :key="statistic.key"
+              class="gift-statistic-card"
+              :class="{
+                'gift-statistic-card--total': statistic.key === 'totalAmount',
+                'gift-statistic-card--money': statistic.money,
+              }"
+            >
+              <a-statistic :value="statistic.value">
+                <template #title>
+                  <span class="gift-statistic-label">{{
+                    t(`gift.${statistic.key}`)
+                  }}</span>
+                </template>
+                <template v-if="statistic.money" #suffix>
+                  <span class="gift-statistic-unit">{{ t('gift.amountYuan') }}</span>
+                </template>
+              </a-statistic>
+            </div>
+          </div>
         </div>
         <a-alert v-if="error" type="error" :message="error" show-icon />
         <a-alert
@@ -455,11 +476,7 @@ async function copyDisplay() {
             :message="t('gift.closedHint')"
             show-icon
           />
-          <a-card
-            v-if="canSave"
-            class="gift-entry-card"
-            :title="t('gift.quickEntry')"
-          >
+          <a-card v-if="canSave" class="gift-entry-card" :title="t('gift.quickEntry')">
             <entry-form
               :model="quick.draft"
               :busy="quick.saving.value"
@@ -474,38 +491,12 @@ async function copyDisplay() {
               @submit="quick.submit"
             />
           </a-card>
-          <div class="panel gift-statistics">
-            <div
-              v-for="statistic in statistics"
-              :key="statistic.key"
-              class="gift-statistic-card"
-              :class="{
-                'gift-statistic-card--total': statistic.key === 'totalAmount',
-                'gift-statistic-card--money': statistic.money,
-              }"
-            >
-              <a-statistic :value="statistic.value">
-                <template #title>
-                  <span class="gift-statistic-label">{{
-                    t(`gift.${statistic.key}`)
-                  }}</span>
-                </template>
-                <template v-if="statistic.money" #suffix>
-                  <span class="gift-statistic-unit">{{
-                    t('gift.amountYuan')
-                  }}</span>
-                </template>
-              </a-statistic>
-            </div>
-          </div>
           <a-card class="gift-ledger-card" :title="t('gift.entries')">
             <template #extra
               ><a-button
                 v-if="permissions.can('gift-registry:export')"
                 :loading="exportTask.busy.value"
-                :disabled="
-                  loading || eventLoading || !entitlement.canExport.value
-                "
+                :disabled="loading || eventLoading || !entitlement.canExport.value"
                 @click="exportEntries"
                 >{{ t('gift.exportEntries') }}</a-button
               ></template
@@ -522,11 +513,7 @@ async function copyDisplay() {
               :message="exportTask.error.value"
               show-icon
             />
-            <a-alert
-              v-if="listError"
-              type="error"
-              :message="listError"
-              show-icon
+            <a-alert v-if="listError" type="error" :message="listError" show-icon
               ><template #action
                 ><a-button @click="loadEntries">{{
                   t('common.retry')
@@ -569,9 +556,7 @@ async function copyDisplay() {
                     v-if="canSave"
                     type="link"
                     size="small"
-                    :disabled="
-                      locked || !selectedActive || record.status === 'VOID'
-                    "
+                    :disabled="locked || !selectedActive || record.status === 'VOID'"
                     @click="editEntry(record)"
                     >{{ t('common.edit') }}</a-button
                   >
@@ -580,22 +565,15 @@ async function copyDisplay() {
                     type="link"
                     size="small"
                     danger
-                    :disabled="
-                      locked || !selectedActive || record.status === 'VOID'
-                    "
+                    :disabled="locked || !selectedActive || record.status === 'VOID'"
                     @click="openVoid(record)"
                     >{{ t('gift.void') }}</a-button
                   >
-                  <a-button
-                    type="link"
-                    size="small"
-                    @click="openAudit(record)"
-                    >{{ t('gift.audit') }}</a-button
-                  >
+                  <a-button type="link" size="small" @click="openAudit(record)">{{
+                    t('gift.audit')
+                  }}</a-button>
                 </a-space>
-                <template v-else>{{
-                  cellValue(record, column.dataIndex)
-                }}</template>
+                <template v-else>{{ cellValue(record, column.dataIndex) }}</template>
               </template>
             </data-table>
             <p
@@ -682,9 +660,7 @@ async function copyDisplay() {
         <section class="gift-settings-section">
           <div class="gift-settings-heading">
             <h3>{{ t('gift.displayLayout') }}</h3>
-            <a-button @click="config.openPreview()">{{
-              t('gift.preview')
-            }}</a-button>
+            <a-button @click="config.openPreview()">{{ t('gift.preview') }}</a-button>
           </div>
           <div class="gift-settings-fields">
             <a-form-item
@@ -793,9 +769,7 @@ async function copyDisplay() {
               readonly
               :aria-label="t('gift.displayLink')"
             /><a-space wrap
-              ><a-button @click="copyDisplay">{{
-                t('gift.copyDisplay')
-              }}</a-button
+              ><a-button @click="copyDisplay">{{ t('gift.copyDisplay') }}</a-button
               ><a-button
                 :href="config.displayLink.value"
                 target="_blank"
@@ -832,14 +806,8 @@ async function copyDisplay() {
         >
           <a-timeline
             ><a-timeline-item v-for="row in auditRows" :key="row.id"
-              ><p>
-                {{
-                  t(
-                    row.action === 'VOID'
-                      ? 'gift.VOID_ACTION'
-                      : `gift.${row.action}`,
-                  )
-                }}
+              ><p class="gift-audit-heading">
+                {{ t(row.action === 'VOID' ? 'gift.VOID_ACTION' : `gift.${row.action}`) }}
                 · {{ dayjs(row.createdAt).format('YYYY-MM-DD HH:mm:ss') }} ·
                 {{ t('gift.actor') }}
                 <span :title="row.actorId">{{
@@ -848,7 +816,9 @@ async function copyDisplay() {
                     : t('gift.historicalActor')
                 }}</span>
               </p>
-              <p>{{ t('gift.reason') }}：{{ row.reason || '--' }}</p>
+              <p class="gift-audit-reason">
+                {{ t('gift.reason') }}：{{ row.reason || '--' }}
+              </p>
               <div class="gift-audit-values">
                 <a-descriptions
                   :title="t('gift.before')"
@@ -886,6 +856,7 @@ async function copyDisplay() {
 .gift-workspace {
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 .gift-workspace > * {
   min-width: 0;
@@ -897,25 +868,32 @@ async function copyDisplay() {
 .gift-event-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
   gap: var(--space-4);
 }
 .gift-event-picker {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 280px;
+  display: grid;
+  gap: var(--space-2);
   flex: 1;
-  max-width: 640px;
+  min-width: min(100%, 260px);
+  max-width: 540px;
+}
+.gift-event-picker label {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  font-weight: 500;
 }
 .gift-event-picker .ant-select {
-  flex: 1;
-  min-width: 160px;
+  width: 100%;
+  min-width: 0;
 }
 .gift-statistics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-6) var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
 }
 .gift-statistic-card {
   min-width: 0;
@@ -925,26 +903,40 @@ async function copyDisplay() {
   display: block;
   margin-bottom: var(--space-2);
   color: var(--color-muted);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
 }
 .gift-statistic-card :deep(.ant-statistic-content) {
   color: var(--color-text);
-  font-size: clamp(20px, 12cqi, 26px);
+  font-size: clamp(20px, 12cqi, 28px);
   font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .gift-statistic-card--money :deep(.ant-statistic-content) {
-  font-size: clamp(14px, 9cqi, 26px);
+  font-size: clamp(14px, 9cqi, 28px);
 }
 .gift-statistic-card--total :deep(.ant-statistic-content) {
   color: var(--color-primary);
 }
 .gift-statistic-unit {
   color: var(--color-muted);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
   font-weight: 400;
+  letter-spacing: 0;
+}
+.gift-entry-card :deep(.ant-card-head),
+.gift-ledger-card :deep(.ant-card-head) {
+  min-height: 64px;
+}
+.gift-ledger-card :deep(.ant-card-body) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.gift-ledger-card :deep(.ant-card-body) > * {
+  min-width: 0;
 }
 .gift-photo-preview {
   display: block;
@@ -978,25 +970,28 @@ async function copyDisplay() {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 .gift-settings-heading h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .gift-photo-editor {
   display: grid;
-  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-6);
 }
 .gift-photo-card {
   display: flex;
+  min-width: 0;
   min-height: 160px;
   align-items: center;
   justify-content: center;
-  padding: var(--space-3);
-  border: 1px dashed var(--color-border);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-secondary);
   border-radius: var(--radius);
 }
 .gift-photo-actions p {
@@ -1007,17 +1002,33 @@ async function copyDisplay() {
 }
 .gift-link-result {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface-secondary);
+  border-radius: var(--radius);
 }
 .gift-file-limits {
-  margin: var(--space-4) 0 0;
+  margin: 0;
   font-size: var(--text-small);
   line-height: 1.6;
 }
 .gift-preview {
   height: 72vh;
   overflow: hidden;
+}
+.gift-audit-heading {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.gift-audit-reason {
+  color: var(--color-muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .gift-audit-values {
   display: grid;
@@ -1035,28 +1046,36 @@ async function copyDisplay() {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (width <= 600px) {
-  .gift-statistic-card--total :deep(.ant-statistic-content) {
-    color: var(--color-text);
-  }
-}
-@media (width <= 360px) {
-  .gift-statistics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (width <= 700px) {
-  .gift-settings-fields {
+  .gift-workspace {
+    gap: var(--space-4);
+  }
+  .gift-settings-fields,
+  .gift-audit-values,
+  .gift-photo-editor,
+  .gift-link-result {
     grid-template-columns: minmax(0, 1fr);
   }
   .gift-event-picker {
     width: 100%;
-    min-width: 0;
+    max-width: none;
   }
-  .gift-audit-values {
-    grid-template-columns: minmax(0, 1fr);
+  .gift-event-bar > .ant-space {
+    width: 100%;
   }
-  .gift-photo-editor {
+  .gift-photo-card {
+    min-height: 180px;
+  }
+  .gift-photo-preview {
+    max-height: 200px;
+  }
+  .gift-statistics {
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+  }
+}
+@media (width <= 360px) {
+  .gift-statistics {
     grid-template-columns: minmax(0, 1fr);
   }
 }

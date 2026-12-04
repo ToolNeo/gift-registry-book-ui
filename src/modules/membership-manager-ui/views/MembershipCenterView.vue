@@ -66,24 +66,25 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
         t('common.refresh')
       }}</a-button></template
     >
-    <div class="stack">
+    <div class="membership-layout">
       <load-state
         :loading="membership.loading && !membership.status"
         :error="membership.error"
         @retry="center.refresh"
       >
-        <a-card :aria-label="t('membership.status')">
+        <section class="membership-status panel" :aria-label="t('membership.status')">
           <div class="membership-status-heading">
-            <a-tag :color="membership.unlimited ? 'gold' : 'default'">{{
-              t(`membership.${state}`)
-            }}</a-tag>
+            <div class="membership-status-title">
+              <h2>{{ t('membership.status') }}</h2>
+              <a-tag :color="membership.unlimited ? 'gold' : 'default'">{{
+                t(`membership.${state}`)
+              }}</a-tag>
+            </div>
             <span v-if="usage.data.value" class="membership-usage muted">
               {{
                 t('membership.activityQuota', {
                   used: usage.data.value.ownedActivityCount,
-                  limit:
-                    usage.data.value.activityLimit ??
-                    t('membership.unlimitedLimit'),
+                  limit: usage.data.value.activityLimit ?? t('membership.unlimitedLimit'),
                 })
               }}
             </span>
@@ -99,9 +100,7 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
                 t('membership.timeRemaining', timeRemaining)
               }}</span>
             </template>
-            <span v-else-if="state === 'EXEMPT'">{{
-              t('membership.exemptHint')
-            }}</span>
+            <span v-else-if="state === 'EXEMPT'">{{ t('membership.exemptHint') }}</span>
             <span v-else>{{ t('membership.freeHint') }}</span>
           </div>
           <a-alert
@@ -110,13 +109,17 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
             type="error"
             show-icon
           />
-        </a-card>
+        </section>
       </load-state>
-      <a-card :title="t('membership.packages')">
+      <a-card class="membership-plans" :title="t('membership.packages')">
         <div class="stack">
           <p>{{ t('membership.benefits') }}</p>
           <package-cards :packages="membership.packages" />
           <p class="muted">{{ t('membership.packageActivation') }}</p>
+        </div>
+      </a-card>
+      <a-card class="membership-payment-panel" :title="t('membership.wechatPayment')">
+        <div class="stack">
           <div class="membership-offline-payment">
             <figure class="membership-payment-code">
               <a-image
@@ -125,13 +128,10 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
                 :title="t('membership.paymentPreview')"
                 width="100%"
               >
-                <template #previewMask>{{
-                  t('membership.paymentPreview')
-                }}</template>
+                <template #previewMask>{{ t('membership.paymentPreview') }}</template>
               </a-image>
             </figure>
             <div class="stack">
-              <h3>{{ t('membership.wechatPayment') }}</h3>
               <p>{{ t('membership.offlineHint') }}</p>
               <p class="membership-payment-required">
                 {{ t('membership.paymentDetailsHint') }}
@@ -150,6 +150,7 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
       </a-card>
       <a-card
         v-if="permissions.can('membership:redeem')"
+        class="membership-redemption"
         :title="t('membership.redeem')"
       >
         <a-form
@@ -201,7 +202,7 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
           show-icon
         />
       </a-card>
-      <a-card :title="t('membership.history')">
+      <a-card class="membership-history" :title="t('membership.history')">
         <query-table
           :panel="false"
           :rows="history.data.value.data"
@@ -220,16 +221,11 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
             <template v-else-if="column.dataIndex === 'priceCents'">{{
               membershipPrice(record.priceCents)
             }}</template>
-            <template v-else-if="column.dataIndex === 'days'">{{
-              record.days
-            }}</template>
+            <template v-else-if="column.dataIndex === 'days'">{{ record.days }}</template>
             <template v-else>{{
               membershipDate(
                 record[
-                  column.dataIndex as
-                    | 'redeemedAt'
-                    | 'beforeExpiresAt'
-                    | 'afterExpiresAt'
+                  column.dataIndex as 'redeemedAt' | 'beforeExpiresAt' | 'afterExpiresAt'
                 ],
               )
             }}</template>
@@ -244,93 +240,161 @@ const columns = computed<TableColumnsType<MembershipHistory>>(() => [
 .membership-page :deep(.ant-card-body) {
   min-width: 0;
 }
+.membership-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.membership-layout > * {
+  min-width: 0;
+}
+.membership-layout > :first-child,
+.membership-plans,
+.membership-history {
+  grid-column: 1 / -1;
+}
+.membership-status {
+  padding: var(--space-6);
+}
 .membership-summary,
-.membership-status-heading {
+.membership-status-heading,
+.membership-status-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
+}
+.membership-status-heading {
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+.membership-status-title h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.membership-status-title .ant-tag {
+  margin: 0;
+}
+.membership-summary {
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+.membership-countdown {
+  color: var(--color-text);
+  font-weight: 500;
+}
+.membership-countdown,
+.membership-usage {
+  font-variant-numeric: tabular-nums;
+}
+.membership-usage {
+  font-size: var(--text-small);
 }
 p {
   margin: 0;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
-.membership-status-heading {
-  justify-content: space-between;
-  margin-bottom: var(--space-2);
+.membership-plans :deep(.ant-card-body) > .stack {
+  gap: var(--space-4);
 }
-.membership-countdown,
-.membership-usage {
-  font-variant-numeric: tabular-nums;
+.membership-plans p {
+  color: var(--color-muted);
 }
 .membership-summary + .ant-alert {
   margin-top: var(--space-3);
 }
 .membership-offline-payment {
   display: grid;
-  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 164px) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-4);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
+  gap: var(--space-6);
 }
 .membership-payment-code {
   min-width: 0;
   margin: 0;
-}
-.membership-offline-payment h3 {
-  margin: 0;
-  font-size: 1rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
 }
 .membership-offline-payment > .stack {
-  max-width: 70ch;
+  gap: var(--space-3);
 }
 .membership-payment-required {
   font-weight: 500;
 }
+.membership-rules {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
 .membership-rules summary {
   width: fit-content;
+  min-height: 36px;
+  display: list-item;
   color: var(--color-text);
   font-weight: 500;
   cursor: pointer;
+  padding-block: 6px;
+  line-height: 1.5;
 }
 .membership-rules summary:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: var(--space-1);
 }
 .membership-rules .stack {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   color: var(--color-muted);
 }
 .membership-redemption-fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 .membership-redemption-fields :deep(.ant-form-item) {
   margin-bottom: 0;
 }
+.membership-redemption-fields :deep(.ant-input) {
+  min-height: 44px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+}
 .membership-redemption-fields > .ant-btn {
-  margin-top: 1.875rem;
+  justify-self: start;
+  min-width: 120px;
 }
 .membership-form-error {
   margin-top: var(--space-3);
 }
-@media (max-width: 640px) {
-  .membership-offline-payment,
-  .membership-redemption-fields {
+@media (width <= 1100px) {
+  .membership-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+@media (width <= 640px) {
+  .membership-layout {
+    gap: var(--space-4);
+  }
+  .membership-status {
+    padding: var(--space-4);
+  }
+  .membership-offline-payment {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
   .membership-payment-code {
-    width: 200px;
+    width: 180px;
     max-width: 100%;
     justify-self: center;
   }
   .membership-redemption-fields > .ant-btn {
-    justify-self: start;
-    margin-top: 0;
+    width: 100%;
+  }
+  .membership-rules summary {
+    min-height: 44px;
   }
 }
 </style>

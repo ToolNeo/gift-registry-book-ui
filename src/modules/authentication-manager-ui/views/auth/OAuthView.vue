@@ -40,27 +40,23 @@ onMounted(async () => {
 </script>
 <template>
   <main class="authorization-page">
-    <a-card :title="t('system.authorize')"
-      ><h2>{{ name }}</h2>
-      <p>{{ session.user?.name }}</p>
+    <a-card class="authorization-card"
+      ><template #title
+        ><h1>{{ t('system.authorize') }}</h1></template
+      >
+      <h2>{{ name }}</h2>
+      <p class="authorization-note">{{ session.user?.name }}</p>
       <a-alert v-if="task.error.value" type="error" :message="task.error.value" /><a-space
+        class="authorization-actions"
+        wrap
         ><a-button type="primary" :loading="task.busy.value" @click="authorize">{{
           t('system.authorize')
         }}</a-button
-        ><a-button @click="changeAccount">{{ t('system.changeAccount') }}</a-button></a-space
+        ><a-button @click="changeAccount">{{
+          t('system.changeAccount')
+        }}</a-button></a-space
       ></a-card
     >
   </main>
 </template>
-<style scoped>
-.authorization-page {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  background: var(--color-background);
-  padding: var(--space-6);
-}
-.ant-card {
-  width: min(480px, 100%);
-}
-</style>
+<style scoped src="./authorization.css"></style>

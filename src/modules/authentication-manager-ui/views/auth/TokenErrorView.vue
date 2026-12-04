@@ -7,11 +7,18 @@ const route = useRoute(),
   { t } = useI18n()
 </script>
 <template>
-  <a-result status="warning" :title="String(route.query.proxy_error || t('system.tokenExpired'))"
-    ><template #extra
-      ><a-button type="primary" @click="router.push('/')">{{
-        t('common.back')
-      }}</a-button></template
-    ></a-result
-  >
+  <main class="authorization-page">
+    <a-result
+      class="authorization-result"
+      status="warning"
+      :title="String(route.query.proxy_error || t('system.tokenExpired'))"
+      ><template #extra
+        ><a-button type="primary" @click="router.push('/')">{{
+          t('common.back')
+        }}</a-button></template
+      ></a-result
+    >
+  </main>
 </template>
+
+<style scoped src="./authorization.css"></style>

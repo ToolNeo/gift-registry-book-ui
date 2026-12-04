@@ -90,8 +90,13 @@ const columns = computed<TableColumnsType<GiftEvent>>(() => [
 function openEvent(event: GiftEvent) {
   void router.push({ name: 'gift-registry', query: { eventId: event.id } })
 }
+let editorTrigger: HTMLElement | undefined
+let editorClosed = false
+// Loading settings disables the row action before the dialog can remember its invoker.
 async function editEvent(event: GiftEvent) {
   if (!manager.canSave.value || manager.task.busy.value || config.task.busy.value) return
+  editorTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+  editorClosed = false
   await manager.task.run(async () => {
     selectedEvent.value = event
     await settings.load()
@@ -99,15 +104,26 @@ async function editEvent(event: GiftEvent) {
     // Editing retains the saved display title and photo in the shared preview.
     config.openEvent()
   })
+  if (!config.eventOpen.value) restoreEditorFocus()
 }
+function restoreEditorFocus() {
+  editorClosed = true
+  if (config.eventOpen.value || manager.task.busy.value || config.task.busy.value) return
+  if (editorTrigger?.isConnected) editorTrigger.focus({ preventScroll: true })
+  editorTrigger = undefined
+}
+watch(
+  [manager.task.busy, config.task.busy],
+  ([loading, saving]) => {
+    if (!loading && !saving && editorClosed) restoreEditorFocus()
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
   <a-config-provider>
-    <page-container
-      class="gift-management-page"
-      :title="t('gift.manageEvents')"
-    >
+    <page-container class="gift-management-page" :title="t('gift.manageEvents')">
       <template #actions>
         <a-space wrap>
           <a-button
@@ -122,11 +138,9 @@ async function editEvent(event: GiftEvent) {
           >
             {{ t('gift.newEvent') }}
           </a-button>
-          <a-button
-            type="text"
-            @click="router.push({ name: 'gift-registry' })"
-            >{{ t('gift.title') }}</a-button
-          >
+          <a-button type="text" @click="router.push({ name: 'gift-registry' })">{{
+            t('gift.title')
+          }}</a-button>
         </a-space>
       </template>
       <gift-quota-notice
@@ -154,9 +168,7 @@ async function editEvent(event: GiftEvent) {
           :message="manager.error.value"
           show-icon
           ><template #action
-            ><a-button @click="manager.load">{{
-              t('common.retry')
-            }}</a-button></template
+            ><a-button @click="manager.load">{{ t('common.retry') }}</a-button></template
           ></a-alert
         >
         <a-alert
@@ -173,15 +185,20 @@ async function editEvent(event: GiftEvent) {
           @page="manager.page"
         >
           <template #cell="{ record, column }">
-            <template v-if="column.dataIndex === 'eventType'">{{
+            <a-button
+              v-if="column.dataIndex === 'name'"
+              type="link"
+              class="gift-event-name"
+              @click="openEvent(record)"
+              >{{ record.name }}</a-button
+            >
+            <template v-else-if="column.dataIndex === 'eventType'">{{
               t(`gift.${record.eventType}`)
             }}</template>
             <a-tag
               v-else-if="column.dataIndex === 'status'"
               :color="record.status === 'ACTIVE' ? 'green' : 'default'"
-              >{{
-                t(record.status === 'ACTIVE' ? 'gift.active' : 'gift.closed')
-              }}</a-tag
+              >{{ t(record.status === 'ACTIVE' ? 'gift.active' : 'gift.closed') }}</a-tag
             >
             <text-ellipsis
               v-else-if="column.dataIndex === 'creatorName'"
@@ -213,17 +230,9 @@ async function editEvent(event: GiftEvent) {
                 <action-button
                   v-if="manager.canSave.value && record.description.trim()"
                   :label="
-                    t(
-                      record.status === 'ACTIVE'
-                        ? 'gift.closeEvent'
-                        : 'gift.reopenEvent',
-                    )
+                    t(record.status === 'ACTIVE' ? 'gift.closeEvent' : 'gift.reopenEvent')
                   "
-                  :icon="
-                    record.status === 'ACTIVE'
-                      ? StopOutlined
-                      : PlayCircleOutlined
-                  "
+                  :icon="record.status === 'ACTIVE' ? StopOutlined : PlayCircleOutlined"
                   :confirm="
                     t(
                       record.status === 'ACTIVE'
@@ -263,9 +272,7 @@ async function editEvent(event: GiftEvent) {
               </p>
             </div>
             <template v-else>{{
-              record[
-                column.dataIndex as 'name' | 'eventDate' | 'description'
-              ] || '--'
+              record[column.dataIndex as 'name' | 'eventDate' | 'description'] || '--'
             }}</template>
           </template>
         </data-table>
@@ -277,6 +284,7 @@ async function editEvent(event: GiftEvent) {
         :busy="config.task.busy.value"
         :error="config.task.error.value"
         :preview="config.eventPreview.value"
+        :after-close="restoreEditorFocus"
         @cancel="config.eventOpen.value = false"
         @submit="config.saveEvent"
       />
@@ -285,18 +293,37 @@ async function editEvent(event: GiftEvent) {
 </template>
 
 <style scoped>
-/* Keep the 720px table inside its own scroller instead of expanding the panel's grid track. */
+/* Keep the table inside its own scroller instead of expanding the page track. */
 .gift-management-table {
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 .gift-management-quota {
   margin-bottom: var(--space-4);
+  padding-inline: var(--space-1);
 }
 .gift-management-table > * {
   min-width: 0;
 }
+.gift-event-name {
+  height: auto;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .gift-management-hint {
   margin: var(--space-2) 0 0;
-  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+@media (width <= 640px) {
+  .gift-management-table {
+    gap: var(--space-4);
+  }
+  .gift-event-name {
+    min-height: 44px;
+  }
 }
 </style>

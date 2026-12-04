@@ -58,11 +58,17 @@ const id = useId()
   align-items: center;
   justify-content: center;
   flex: 0 0 162px;
-  height: 42px;
-  padding: 0;
-  overflow: hidden;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: var(--space-1);
+  white-space: normal;
+  line-height: 1.4;
 }
 .email-captcha-refresh img {
   display: block;
+  max-width: 100%;
+  height: 40px;
+  object-fit: contain;
 }
 </style>

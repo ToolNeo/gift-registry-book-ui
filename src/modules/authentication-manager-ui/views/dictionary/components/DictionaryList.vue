@@ -131,7 +131,7 @@ onMounted(() => reload(true))
           :key="row.id"
           :class="['dictionary-row', { active: row.id === selected }]"
         >
-          <button class="dictionary-name" :title="row.name" @click="select(row)">
+          <button class="dictionary-name" :title="row.name" :aria-pressed="row.id === selected" @click="select(row)">
             {{ row.name }}</button
           ><a-space :size="4">
             <a-popconfirm
@@ -191,24 +191,28 @@ onMounted(() => reload(true))
   margin: 12px 0;
 }
 .dictionary-list {
-  max-height: calc(100vh - 290px);
+  max-height: calc(100dvh - 290px);
   overflow-y: auto;
 }
 .dictionary-row {
   display: flex;
   align-items: center;
-  padding: 6px 4px;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: var(--space-2);
+  border-radius: var(--radius);
 }
 .dictionary-row.active {
-  background: #e6f7ff;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 .dictionary-name {
   flex: 1;
   min-width: 0;
   border: 0;
   background: transparent;
-  padding: 4px;
+  min-height: 36px;
+  padding: var(--space-1);
+  color: inherit;
   cursor: pointer;
   text-align: left;
   overflow: hidden;
@@ -225,5 +229,10 @@ onMounted(() => reload(true))
   width: 100%;
   opacity: 0;
   cursor: pointer;
+}
+@media (width <= 960px) {
+  .dictionary-list {
+    max-height: 320px;
+  }
 }
 </style>

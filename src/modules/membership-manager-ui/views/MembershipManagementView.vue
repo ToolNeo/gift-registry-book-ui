@@ -109,10 +109,7 @@ const recipientOptions = computed(() =>
 )
 </script>
 <template>
-  <page-container
-    :title="t('membership.management')"
-    class="membership-management"
-  >
+  <page-container :title="t('membership.management')" class="membership-management">
     <template #actions
       ><a-button
         v-if="permissions.can('membership-admin:issue')"
@@ -136,9 +133,7 @@ const recipientOptions = computed(() =>
         :message="packages.error.value"
         show-icon
         ><template #action
-          ><a-button @click="packages.load">{{
-            t('common.retry')
-          }}</a-button></template
+          ><a-button @click="packages.load">{{ t('common.retry') }}</a-button></template
         ></a-alert
       >
       <a-alert
@@ -147,7 +142,10 @@ const recipientOptions = computed(() =>
         :message="task.error.value"
         show-icon
       />
-      <a-tabs v-if="permissions.can('membership-admin:query')" class="panel">
+      <a-tabs
+        v-if="permissions.can('membership-admin:query')"
+        class="panel membership-records"
+      >
         <a-tab-pane key="codes" :tab="t('membership.codes')">
           <query-table
             :panel="false"
@@ -190,15 +188,12 @@ const recipientOptions = computed(() =>
               >
               <template
                 v-else-if="
-                  column.dataIndex === 'issuedAt' ||
-                  column.dataIndex === 'redeemedAt'
+                  column.dataIndex === 'issuedAt' || column.dataIndex === 'redeemedAt'
                 "
                 >{{ membershipDate(record[column.dataIndex]) }}</template
               >
               <a-space
-                v-else-if="
-                  column.dataIndex === 'actions' && record.status === 'UNUSED'
-                "
+                v-else-if="column.dataIndex === 'actions' && record.status === 'UNUSED'"
                 wrap
               >
                 <action-button
@@ -270,6 +265,7 @@ const recipientOptions = computed(() =>
       </a-tabs>
     </div>
     <form-modal
+      wrap-class-name="membership-issue-dialog"
       :open="issueOpen"
       :title="t('membership.issue')"
       :model="draft"
@@ -280,84 +276,88 @@ const recipientOptions = computed(() =>
       @submit="manager.issue"
     >
       <p class="issue-hint">{{ t('membership.issueHint') }}</p>
-      <a-form-item
-        name="username"
-        :label="t('membership.username')"
-        :rules="[
-          {
-            required: true,
-            message: t('membership.recipientRequired'),
-          },
-        ]"
-        ><a-select
-          :value="draft.username || undefined"
-          show-search
-          allow-clear
-          :filter-option="false"
-          :options="recipientOptions"
-          :loading="recipients.loading.value"
-          :placeholder="t('membership.recipientSearch')"
-          :not-found-content="
-            recipients.loading.value
-              ? t('common.loading')
-              : t('membership.recipientEmpty')
-          "
-          :disabled="task.busy.value"
-          @search="manager.searchRecipients"
-          @change="manager.selectRecipient"
-      /></a-form-item>
-      <a-alert
-        v-if="recipients.error.value"
-        type="error"
-        :message="recipients.error.value"
-        show-icon
-        class="issue-hint"
-      />
-      <a-form-item
-        name="email"
-        :label="t('membership.recipientEmail')"
-        :extra="t('membership.boundEmailHint')"
-        :rules="[
-          {
-            required: true,
-            type: 'email',
-            message: t('membership.verifiedEmailRequired'),
-          },
-        ]"
-      >
-        <a-input
-          :value="draft.email"
-          readonly
-          :placeholder="t('membership.noVerifiedEmail')"
+      <div class="issue-recipient">
+        <a-form-item
+          name="username"
+          :label="t('membership.username')"
+          :rules="[
+            {
+              required: true,
+              message: t('membership.recipientRequired'),
+            },
+          ]"
+          ><a-select
+            :value="draft.username || undefined"
+            show-search
+            allow-clear
+            :filter-option="false"
+            :options="recipientOptions"
+            :loading="recipients.loading.value"
+            :placeholder="t('membership.recipientSearch')"
+            :not-found-content="
+              recipients.loading.value
+                ? t('common.loading')
+                : t('membership.recipientEmpty')
+            "
+            :disabled="task.busy.value"
+            @search="manager.searchRecipients"
+            @change="manager.selectRecipient"
+        /></a-form-item>
+        <a-alert
+          v-if="recipients.error.value"
+          type="error"
+          :message="recipients.error.value"
+          show-icon
+          class="issue-hint"
         />
-      </a-form-item>
-      <a-form-item
-        name="packageId"
-        :label="t('membership.package')"
-        :rules="[{ required: true, message: t('membership.packageRequired') }]"
-        ><a-select
-          v-model:value="draft.packageId"
-          :options="packageOptions"
-          :loading="packages.loading.value"
-          :disabled="task.busy.value"
-      /></a-form-item>
-      <a-form-item
-        name="paymentReference"
-        :label="t('membership.paymentReference')"
-        :extra="t('membership.paymentHint')"
-        :rules="[
-          {
-            required: true,
-            whitespace: true,
-            message: t('membership.paymentRequired'),
-          },
-        ]"
-        ><a-input
-          v-model:value="draft.paymentReference"
-          :maxlength="128"
-          autocomplete="off"
-          :disabled="task.busy.value"
-      /></a-form-item>
+        <a-form-item
+          name="email"
+          :label="t('membership.recipientEmail')"
+          :extra="t('membership.boundEmailHint')"
+          :rules="[
+            {
+              required: true,
+              type: 'email',
+              message: t('membership.verifiedEmailRequired'),
+            },
+          ]"
+        >
+          <a-input
+            :value="draft.email"
+            readonly
+            :placeholder="t('membership.noVerifiedEmail')"
+          />
+        </a-form-item>
+      </div>
+      <div class="issue-payment">
+        <a-form-item
+          name="packageId"
+          :label="t('membership.package')"
+          :rules="[{ required: true, message: t('membership.packageRequired') }]"
+          ><a-select
+            v-model:value="draft.packageId"
+            :options="packageOptions"
+            :loading="packages.loading.value"
+            :disabled="task.busy.value"
+        /></a-form-item>
+        <a-form-item
+          name="paymentReference"
+          :label="t('membership.paymentReference')"
+          :extra="t('membership.paymentHint')"
+          :rules="[
+            {
+              required: true,
+              whitespace: true,
+              message: t('membership.paymentRequired'),
+            },
+          ]"
+          ><a-input
+            v-model:value="draft.paymentReference"
+            :maxlength="128"
+            autocomplete="off"
+            :disabled="task.busy.value"
+        /></a-form-item>
+      </div>
       <template #footer
         ><a-space class="issue-footer"
           ><a-button :disabled="task.busy.value" @click="manager.closeIssue">{{
@@ -388,15 +388,41 @@ const recipientOptions = computed(() =>
 .membership-management :deep(.ant-tabs-tabpane) {
   min-width: 0;
 }
+.membership-management > .stack {
+  gap: var(--space-6);
+}
+.membership-records {
+  padding-top: var(--space-2);
+}
+.membership-records :deep(.ant-tabs-nav) {
+  margin-bottom: var(--space-6);
+}
 .issue-hint {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-6);
+  color: var(--color-muted);
   line-height: 1.7;
+}
+.issue-recipient,
+.issue-payment {
+  min-width: 0;
+}
+.issue-payment {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+.issue-recipient :deep(.ant-input[readonly]) {
+  color: var(--color-muted);
+  background: var(--color-surface-secondary);
 }
 .membership-account-rules summary {
   width: fit-content;
+  min-height: 36px;
+  display: list-item;
   color: var(--color-text);
   font-weight: 500;
   cursor: pointer;
+  padding-block: 6px;
+  line-height: 1.5;
 }
 .membership-account-rules summary:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -410,6 +436,23 @@ const recipientOptions = computed(() =>
 .issue-footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+@media (width <= 640px) {
+  .membership-management > .stack {
+    gap: var(--space-4);
+  }
+  .membership-account-rules summary {
+    min-height: 44px;
+  }
+  .issue-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .issue-footer :deep(.ant-btn) {
+    width: 100%;
+  }
 }
 </style>

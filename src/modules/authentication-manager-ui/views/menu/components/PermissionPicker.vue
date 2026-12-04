@@ -91,19 +91,23 @@ onMounted(resource.load)
   gap: 12px;
 }
 .permissions {
-  max-height: 350px;
+  max-height: min(400px, 55dvh);
   overflow: auto;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
 .permission-row {
   display: grid;
-  grid-template-columns: minmax(140px, 1fr) 3fr;
-  border-bottom: 1px solid #f0f0f0;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr);
+  border-bottom: 1px solid var(--color-border);
   padding: 12px;
   gap: 16px;
 }
 .head {
-  background: #fafafa;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-surface-secondary);
   font-weight: 500;
 }
 @media (width <= 640px) {

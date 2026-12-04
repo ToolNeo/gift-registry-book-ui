@@ -24,6 +24,7 @@ const props = defineProps<{
   busy: boolean
   error: string
   preview: DisplaySnapshot
+  afterClose?: () => void
 }>()
 const emit = defineEmits<{ submit: []; cancel: [] }>()
 const { t } = useI18n()
@@ -47,6 +48,7 @@ watch(
     :busy="busy"
     :error="error"
     :width="1000"
+    :after-close="afterClose"
     @cancel="emit('cancel')"
     @submit="emit('submit')"
   >
@@ -58,6 +60,7 @@ watch(
       <a-radio-group
         v-model:value="model.eventType"
         class="gift-preset-options"
+        :aria-label="t('gift.eventType')"
       >
         <a-radio
           v-for="preset in eventPresets"
@@ -70,9 +73,7 @@ watch(
             preset.ornament || '✾'
           }}</span>
           <strong>{{ t(`gift.${preset.value}`) }}</strong>
-          <span class="gift-preset-hint">{{
-            t(`gift.preset_${preset.value}`)
-          }}</span>
+          <span class="gift-preset-hint">{{ t(`gift.preset_${preset.value}`) }}</span>
         </a-radio>
       </a-radio-group>
     </a-form-item>
@@ -80,9 +81,7 @@ watch(
       <a-form-item
         name="name"
         :label="t('gift.eventName')"
-        :rules="[
-          { required: true, whitespace: true, message: t('common.required') },
-        ]"
+        :rules="[{ required: true, whitespace: true, message: t('common.required') }]"
         ><a-input v-model:value="model.name" :maxlength="100"
       /></a-form-item>
       <a-form-item
@@ -203,6 +202,10 @@ watch(
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+.gift-preset-card:has(:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
 .gift-preset-card :deep(.ant-radio + span) {
   flex: 1;
   min-width: 0;
@@ -216,7 +219,7 @@ watch(
 }
 .gift-preset-hint {
   display: block;
-  font-size: 12px;
+  font-size: var(--text-small);
   margin-top: var(--space-2);
   line-height: 1.5;
 }
@@ -225,15 +228,24 @@ watch(
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--space-4);
 }
+.gift-event-preview-section {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface-secondary);
+}
 .gift-event-preview-heading {
   display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
   justify-content: space-between;
   align-items: center;
 }
 .gift-event-style-preview {
   height: 480px;
   overflow: hidden;
-  margin-bottom: var(--space-4);
+  border-radius: var(--radius);
 }
 .gift-event-style-preview :deep(.gift-book) {
   height: 480px;

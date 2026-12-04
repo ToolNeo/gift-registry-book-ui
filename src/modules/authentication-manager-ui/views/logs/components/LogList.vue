@@ -115,10 +115,10 @@ function duration(record: SystemRecord) {
           :icon="EyeOutlined"
           @action="detail = record"
         />
-        <a-tag v-else-if="column.key === 'duration'" color="purple">{{ duration(record) }}</a-tag
-        ><a-tag v-else-if="column.key === 'operator'" color="blue">{{
+        <span v-else-if="column.key === 'duration'" class="log-duration">{{ duration(record) }}</span
+        ><span v-else-if="column.key === 'operator'">{{
           nested(record, 'userName')
-        }}</a-tag>
+        }}</span>
         <template v-else-if="column.key === 'server'">{{ nested(record, 'server') }}</template
         ><template v-else-if="['requestTime', 'createTime'].includes(column.dataIndex)">{{
           time(record[column.dataIndex])
@@ -141,3 +141,11 @@ function duration(record: SystemRecord) {
     <log-details :record="detail" :kind="kind" @close="detail = undefined"
   /></page-container>
 </template>
+
+<style scoped>
+.log-duration {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+</style>

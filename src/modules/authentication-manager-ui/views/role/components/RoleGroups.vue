@@ -81,6 +81,20 @@ const tree = computed(() => [
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
+}
+.group-row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stack :deep(.ant-tree) {
+  max-height: 55dvh;
+  overflow: auto;
+}
+@media (width <= 960px) {
+  .stack :deep(.ant-tree) {
+    max-height: 260px;
+  }
 }
 </style>

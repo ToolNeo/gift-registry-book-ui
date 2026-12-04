@@ -95,20 +95,25 @@ const structured = [
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 16px;
-  color: #8c8c8c;
+  color: var(--color-muted);
 }
 .log-pre {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  max-height: 400px;
+  max-height: 50dvh;
+  font-size: var(--text-small);
+  line-height: 1.6;
   overflow: auto;
 }
 .log-stack {
   padding: 16px;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  max-height: 500px;
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  max-height: 55dvh;
+  font-size: var(--text-small);
+  line-height: 1.6;
   overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

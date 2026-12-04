@@ -39,6 +39,7 @@ const fieldsDisabled = computed(
 <template>
   <a-form
     class="gift-entry-form"
+    :class="{ 'gift-entry-form--editing': editing }"
     :name="formName"
     :model="model"
     layout="vertical"
@@ -47,11 +48,10 @@ const fieldsDisabled = computed(
   >
     <div class="entry-form-fields">
       <a-form-item
+        class="entry-primary-field"
         :label="t('gift.entryName')"
         name="name"
-        :rules="[
-          { required: true, whitespace: true, message: t('gift.nameRequired') },
-        ]"
+        :rules="[{ required: true, whitespace: true, message: t('gift.nameRequired') }]"
       >
         <a-input
           v-model:value="model.name"
@@ -61,6 +61,7 @@ const fieldsDisabled = computed(
         />
       </a-form-item>
       <a-form-item
+        class="entry-primary-field entry-amount-field"
         :label="t('gift.amount')"
         name="amount"
         :rules="[{ required: true, message: t('gift.amountInvalid') }]"
@@ -73,7 +74,10 @@ const fieldsDisabled = computed(
         />
       </a-form-item>
       <a-form-item :label="t('gift.payment')" name="paymentMethod">
-        <a-radio-group v-model:value="model.paymentMethod">
+        <a-radio-group
+          v-model:value="model.paymentMethod"
+          :aria-label="t('gift.payment')"
+        >
           <a-radio value="CASH">{{ t('gift.CASH') }}</a-radio>
           <a-radio value="WECHAT">{{ t('gift.WECHAT') }}</a-radio>
         </a-radio-group>
@@ -90,8 +94,7 @@ const fieldsDisabled = computed(
           style="width: 100%"
           data-testid="entry-attendees"
           @update:value="
-            (value) =>
-              (model.attendeeCount = typeof value === 'number' ? value : null)
+            (value) => (model.attendeeCount = typeof value === 'number' ? value : null)
           "
         />
       </a-form-item>
@@ -103,9 +106,7 @@ const fieldsDisabled = computed(
       v-if="editing"
       :label="t('gift.reason')"
       name="reason"
-      :rules="[
-        { required: true, whitespace: true, message: t('gift.reasonRequired') },
-      ]"
+      :rules="[{ required: true, whitespace: true, message: t('gift.reasonRequired') }]"
     >
       <a-input v-model:value="model.reason" :maxlength="500" />
     </a-form-item>
@@ -120,9 +121,8 @@ const fieldsDisabled = computed(
         <p>{{ t('gift.duplicateHint') }}</p>
         <ul class="duplicate-list">
           <li v-for="entry in duplicates" :key="entry.id">
-            #{{ entry.seq }} {{ entry.name }} ·
-            {{ formatAmount(entry.amountCents) }} {{ t('gift.amountYuan') }} ·
-            {{ t(`gift.${entry.paymentMethod}`) }} ·
+            #{{ entry.seq }} {{ entry.name }} · {{ formatAmount(entry.amountCents) }}
+            {{ t('gift.amountYuan') }} · {{ t(`gift.${entry.paymentMethod}`) }} ·
             {{ t('gift.attendeeCount') }}
             {{ entry.attendeeCount ?? t('gift.unregistered') }} ·
             {{ dayjs(entry.createdAt).format('MM-DD HH:mm:ss') }}
@@ -140,13 +140,7 @@ const fieldsDisabled = computed(
       show-icon
       class="entry-warning"
     />
-    <a-alert
-      v-if="error"
-      type="error"
-      :message="error"
-      show-icon
-      class="entry-warning"
-    />
+    <a-alert v-if="error" type="error" :message="error" show-icon class="entry-warning" />
     <a-space class="entry-submit">
       <a-button
         v-if="confirmDuplicates"
@@ -163,13 +157,7 @@ const fieldsDisabled = computed(
         :disabled="disabled || busy"
         :loading="busy"
         >{{
-          t(
-            uncertain
-              ? 'gift.retryEntry'
-              : editing
-                ? 'common.save'
-                : 'gift.saveEntry',
-          )
+          t(uncertain ? 'gift.retryEntry' : editing ? 'common.save' : 'gift.saveEntry')
         }}</a-button
       >
     </a-space>
@@ -177,24 +165,48 @@ const fieldsDisabled = computed(
 </template>
 
 <style scoped>
-.entry-form-fields {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-}
 .gift-entry-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-4);
+  gap: 0 var(--space-4);
+}
+.entry-form-fields {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr 0.85fr;
+  gap: var(--space-4);
 }
 .entry-form-fields,
 .entry-warning,
 .gift-entry-form > .ant-form-item:not(.entry-remark) {
   grid-column: 1 / -1;
 }
+.entry-primary-field :deep(.ant-input) {
+  min-height: 42px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.entry-amount-field :deep(.ant-input) {
+  font-variant-numeric: tabular-nums;
+}
+.entry-form-fields :deep(.ant-radio-group) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-height: 42px;
+  align-items: center;
+}
+.entry-form-fields :deep(.ant-radio-wrapper) {
+  min-height: 36px;
+  margin: 0;
+  padding-inline-end: var(--space-2);
+  align-items: center;
+}
 .entry-submit {
   align-self: start;
   margin-top: 30px;
+}
+.entry-submit :deep(.ant-btn) {
+  min-width: 120px;
 }
 .entry-warning {
   margin-bottom: var(--space-4);
@@ -214,14 +226,24 @@ const fieldsDisabled = computed(
   }
 }
 @media (width <= 600px) {
-  .entry-form-fields {
-    grid-template-columns: minmax(0, 1fr);
+  .entry-primary-field :deep(.ant-input) {
+    min-height: 44px;
   }
+  .entry-form-fields,
   .gift-entry-form {
     grid-template-columns: minmax(0, 1fr);
   }
   .entry-submit {
     margin-top: 0;
+    width: 100%;
+  }
+  .entry-submit :deep(.ant-space-item),
+  .entry-submit :deep(.ant-btn) {
+    width: 100%;
+  }
+  .entry-form-fields :deep(.ant-radio-wrapper) {
+    min-height: 44px;
+    padding-inline-end: var(--space-4);
   }
 }
 </style>

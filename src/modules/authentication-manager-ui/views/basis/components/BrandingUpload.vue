@@ -33,6 +33,7 @@ async function upload(event: Event) {
       <img :src="preview" :alt="t('configuration.preview')" />
       <input
         type="file"
+        :aria-label="t(kind === 'background' ? 'system.background' : kind === 'ico' ? 'system.ico' : 'system.logo')"
         :disabled="task.busy.value"
         :accept="
           kind === 'ico'
@@ -42,7 +43,7 @@ async function upload(event: Event) {
         @change="upload"
       />
       <span class="mask"
-        ><a-button :loading="task.busy.value" :disabled="task.busy.value">{{
+        ><a-button :loading="task.busy.value" :disabled="task.busy.value" :tabindex="-1" aria-hidden="true">{{
           t('configuration.changeImage')
         }}</a-button></span
       >
@@ -55,19 +56,24 @@ async function upload(event: Event) {
 .branding-upload {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .preview {
-  display: flex;
+  display: grid;
   position: relative;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  height: 160px;
+  place-items: center;
+  width: 128px;
+  max-width: 100%;
+  height: 128px;
   overflow: hidden;
-  border: 1px dashed #d9d9d9;
-  background: #fafafa;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface-secondary);
   cursor: pointer;
+}
+.preview:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 .preview img {
   width: 100%;
@@ -76,6 +82,7 @@ async function upload(event: Event) {
 }
 .preview input {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
@@ -84,23 +91,27 @@ async function upload(event: Event) {
 }
 .mask {
   position: absolute;
-  inset: 0;
-  display: none;
+  inset: auto var(--space-2) var(--space-2);
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(0 0 0 / 35%);
 }
-.preview:hover .mask {
-  display: flex;
+.mask :deep(.ant-btn) {
+  height: auto;
+  min-height: 32px;
+  padding-inline: var(--space-2);
+  font-size: var(--text-small);
 }
 .background .preview {
   width: 100%;
-  height: 400px;
+  height: 260px;
 }
 .background img {
   object-fit: cover;
 }
 small {
-  color: #8c8c8c;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
 }
 </style>

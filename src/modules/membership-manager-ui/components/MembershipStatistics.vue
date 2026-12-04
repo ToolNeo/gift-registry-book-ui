@@ -108,9 +108,7 @@ const summaries = computed(() => {
         <h2>{{ t('membership.statistics') }}</h2>
         <p v-if="statistics && !error && !loading" class="statistics-updated">
           {{ t('membership.statisticsAsOf') }}
-          <time :datetime="new Date(statistics.asOf).toISOString()">{{
-            updatedAt
-          }}</time>
+          <time :datetime="new Date(statistics.asOf).toISOString()">{{ updatedAt }}</time>
         </p>
       </div>
       <a-button :loading="loading" @click="$emit('refresh')">
@@ -181,13 +179,14 @@ const summaries = computed(() => {
 }
 .statistics-header h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 .statistics-updated {
   margin: var(--space-1) 0 0;
   color: var(--color-muted);
   font-size: var(--text-small);
+  line-height: 1.6;
 }
 .statistics-updated time {
   display: inline-block;
@@ -201,17 +200,25 @@ const summaries = computed(() => {
 }
 .statistics-metric {
   min-width: 0;
+  padding-inline-end: var(--space-4);
+  border-inline-end: 1px solid var(--color-border);
+}
+.statistics-metric:last-child {
+  border-inline-end: 0;
+  padding-inline-end: 0;
 }
 .statistics-metric dl {
   margin: 0 0 var(--space-3);
 }
 .statistics-metric dt {
   color: var(--color-muted);
+  font-size: var(--text-small);
 }
 .statistics-value {
   margin: var(--space-2) 0 0;
-  font-size: 28px;
+  font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -237,12 +244,12 @@ const summaries = computed(() => {
 }
 .statistics-distribution {
   margin-top: var(--space-6);
-  padding-top: var(--space-4);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
 }
 .statistics-distribution h3 {
-  margin: 0 0 var(--space-3);
-  font-size: var(--text-body);
+  margin: 0 0 var(--space-4);
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 .statistics-packages li {
@@ -250,8 +257,12 @@ const summaries = computed(() => {
   gap: var(--space-1);
   min-width: 0;
 }
+.statistics-packages li > span {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
 .statistics-packages strong {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -263,10 +274,13 @@ const summaries = computed(() => {
 }
 .statistics-basis summary {
   width: fit-content;
+  min-height: 36px;
+  display: list-item;
   color: var(--color-text);
-  font-size: var(--text-body);
   font-weight: 500;
   cursor: pointer;
+  padding-block: 6px;
+  line-height: 1.5;
 }
 .statistics-basis summary:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -284,14 +298,24 @@ const summaries = computed(() => {
   .statistics-packages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .statistics-value {
-    font-size: 24px;
+  .statistics-metric:nth-child(2n) {
+    border-inline-end: 0;
+    padding-inline-end: 0;
+  }
+}
+@media (width <= 640px) {
+  .statistics-basis summary {
+    min-height: 44px;
   }
 }
 @media (width <= 360px) {
   .statistics-metrics,
   .statistics-packages {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .statistics-metric {
+    border-inline-end: 0;
+    padding-inline-end: 0;
   }
 }
 </style>

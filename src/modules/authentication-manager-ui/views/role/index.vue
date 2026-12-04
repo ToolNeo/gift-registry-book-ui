@@ -169,13 +169,17 @@ const columns = computed(() => [
 <style scoped>
 .role-workspace {
   display: grid;
-  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(220px, 264px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+.role-workspace > aside {
+  min-width: 0;
 }
 .role-content {
   min-width: 0;
 }
-@media (width <= 900px) {
+@media (width <= 960px) {
   .role-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
