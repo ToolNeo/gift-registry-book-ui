@@ -56,9 +56,10 @@ const tree = computed(() => [
       @select="(keys) => emit('select', keys[0] === 'global_role' ? '' : String(keys[0] || ''))"
       ><template #title="record"
         ><div class="group-row">
-          <span>{{ record.i18nName || record.name }}</span
+          <span :title="String(record.i18nName || record.name)">{{ record.i18nName || record.name }}</span
           ><a-space
             v-if="admin && record.id !== 'global_role' && record.id !== 'default_group'"
+            class="group-actions"
             @click.stop
             ><a-button
               type="text"
@@ -77,6 +78,9 @@ const tree = computed(() => [
   </div>
 </template>
 <style scoped>
+.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
 .group-row {
   display: flex;
   justify-content: space-between;
@@ -84,9 +88,17 @@ const tree = computed(() => [
   gap: var(--space-2);
 }
 .group-row > span {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group-actions {
+  flex: none;
+}
+.stack :deep(.ant-tree-node-content-wrapper) {
+  min-width: 0;
 }
 .stack :deep(.ant-tree) {
   max-height: 55dvh;

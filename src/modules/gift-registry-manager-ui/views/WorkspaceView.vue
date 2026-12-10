@@ -804,7 +804,7 @@ async function copyDisplay() {
           :empty="!auditRows.length"
           @retry="auditTarget && openAudit(auditTarget)"
         >
-          <a-timeline
+          <a-timeline class="gift-audit-timeline"
             ><a-timeline-item v-for="row in auditRows" :key="row.id"
               ><p class="gift-audit-heading">
                 {{ t(row.action === 'VOID' ? 'gift.VOID_ACTION' : `gift.${row.action}`) }}
@@ -1018,6 +1018,9 @@ async function copyDisplay() {
 .gift-preview {
   height: 72vh;
   overflow: hidden;
+}
+.gift-audit-timeline {
+  padding-block-start: var(--space-3);
 }
 .gift-audit-heading {
   margin-bottom: var(--space-2);

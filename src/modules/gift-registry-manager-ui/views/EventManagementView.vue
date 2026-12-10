@@ -138,7 +138,7 @@ watch(
           >
             {{ t('gift.newEvent') }}
           </a-button>
-          <a-button type="text" @click="router.push({ name: 'gift-registry' })">{{
+          <a-button @click="router.push({ name: 'gift-registry' })">{{
             t('gift.title')
           }}</a-button>
         </a-space>

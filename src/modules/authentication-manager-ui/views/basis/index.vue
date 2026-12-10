@@ -170,7 +170,7 @@ async function validatePath(_rule: unknown, value: unknown) {
 </template>
 <style scoped>
 .basis-settings {
-  max-width: 1320px;
+  width: 100%;
 }
 .basis-columns {
   display: grid;

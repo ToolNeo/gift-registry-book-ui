@@ -185,10 +185,10 @@ onMounted(() => reload(true))
 </template>
 <style scoped>
 .dictionary-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   min-width: 0;
-}
-.dictionary-toolbar {
-  margin: 12px 0;
 }
 .dictionary-list {
   max-height: calc(100dvh - 290px);
