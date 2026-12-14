@@ -28,7 +28,7 @@ function selectIcon(name: string) {
     ><small>{{ t('configuration.chooseIcon') }}</small>
   </button>
   <a-modal v-model:open="open" :title="t('configuration.chooseIcon')" :footer="null" :width="720"
-    ><a-input v-model:value="search" :placeholder="t('system.keyword')" allow-clear />
+    ><a-input v-model:value="search" :aria-label="t('system.keyword')" :placeholder="t('system.keyword')" allow-clear />
     <div class="icon-grid">
       <a-button
         v-for="name in icons"
@@ -54,15 +54,17 @@ function selectIcon(name: string) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 160px;
-  height: 150px;
-  border: 1px dashed #d9d9d9;
-  background: #fafafa;
+  width: 144px;
+  max-width: 100%;
+  height: 144px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface-secondary);
   cursor: pointer;
-  color: #595959;
+  color: var(--color-muted);
 }
 .icon-preview:hover {
-  border-color: #1677ff;
+  border-color: var(--color-primary);
 }
 .icon-preview :deep(svg) {
   width: 72px;

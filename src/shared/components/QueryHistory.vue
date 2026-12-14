@@ -185,7 +185,7 @@ function retry() {
 }
 .query-history-loading {
   color: var(--color-muted);
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .query-history-error {
   max-width: 100%;

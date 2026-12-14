@@ -1289,12 +1289,12 @@ test('required event presets preview and render all ten event styles with bundle
       '1.00',
     ])
     await display.getByRole('button', { name: '下一页', exact: true }).click()
-    await expect(display.locator('.gift-book-name')).toHaveText(
+    await expect(display.locator('.gift-book-name')).toHaveText([
       '长'.repeat(100),
-    )
-    await expect(display.locator('.gift-book-amount-number')).toHaveText(
+    ])
+    await expect(display.locator('.gift-book-amount-number')).toHaveText([
       '999999999.99',
-    )
+    ])
     await expectGiftBand(display)
     await expectGiftWriting(display)
     expect(

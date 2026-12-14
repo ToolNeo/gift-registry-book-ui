@@ -79,7 +79,9 @@ onMounted(async () => {
 </script>
 <template>
   <main class="authorization-page">
-    <a-card :title="t('system.authorize')"
+    <a-card class="authorization-card"
+      ><template #title
+        ><h1>{{ t('system.authorize') }}</h1></template
       ><a-alert v-if="task.error.value" type="error" :message="task.error.value" /><a-form
         v-if="config.authType === 'password'"
         :model="form"
@@ -89,7 +91,9 @@ onMounted(async () => {
           name="password"
           :label="t('common.password')"
           :rules="[{ required: true, message: t('common.required') }]"
-          ><a-input-password v-model:value="form.password" /></a-form-item
+          ><a-input-password
+            v-model:value="form.password"
+            autocomplete="current-password" /></a-form-item
         ><a-form-item
           v-if="captcha.key"
           name="verifyCode"
@@ -97,7 +101,12 @@ onMounted(async () => {
           :rules="[{ required: true, message: t('common.required') }]"
           ><a-input v-model:value="form.verifyCode"
             ><template #addonAfter
-              ><button type="button" @click="refresh">
+              ><button
+                type="button"
+                class="authorization-captcha"
+                :aria-label="t('auth.refreshCaptcha')"
+                @click="refresh"
+              >
                 <img
                   :src="captcha.base64"
                   :alt="t('auth.captcha')"
@@ -109,23 +118,4 @@ onMounted(async () => {
     >
   </main>
 </template>
-<style scoped>
-.authorization-page {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  background: var(--color-background);
-  padding: var(--space-6);
-}
-.ant-card {
-  width: min(480px, 100%);
-}
-img {
-  height: 30px;
-}
-button {
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-</style>
+<style scoped src="./authorization.css"></style>

@@ -104,20 +104,18 @@ onBeforeUnmount(() =>
       :message="t('gift.disconnected')"
       show-icon
     />
-    <load-state
-      v-if="!snapshot"
-      :loading="loading"
-      :error="error"
-      @retry="sync(true)"
-    />
+    <load-state v-if="!snapshot" :loading="loading" :error="error" @retry="sync(true)" />
     <div v-if="snapshot" ref="bookContainer" class="gift-display-book">
       <display-book class="gift-display-content" :snapshot="snapshot" />
     </div>
     <footer v-if="snapshot" class="gift-display-controls">
-      <span :class="{ muted: !disconnected }">{{
-        t(disconnected ? 'gift.disconnected' : 'gift.connected')
-      }}</span>
-      <a-space wrap>
+      <span
+        class="gift-display-status"
+        role="status"
+        :class="{ 'gift-display-status--offline': disconnected }"
+        >{{ t(disconnected ? 'gift.disconnected' : 'gift.connected') }}</span
+      >
+      <a-space class="gift-display-pagination" wrap>
         <a-button
           :disabled="snapshot.pageIndex <= 0"
           @click="sync(true, snapshot.pageIndex - 1)"
@@ -146,6 +144,8 @@ onBeforeUnmount(() =>
   gap: var(--space-2);
   height: 100dvh;
   padding: var(--space-3);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 .gift-display-book {
   flex: 1;
@@ -164,7 +164,50 @@ onBeforeUnmount(() =>
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-3);
-  font-size: 14px;
+  font-size: var(--text-small);
+}
+.gift-display-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  padding-inline: var(--space-2);
+}
+.gift-display-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+.gift-display-status--offline {
+  color: var(--color-warning);
+}
+.gift-display-status--offline::before {
+  background: currentColor;
+}
+.gift-display-pagination {
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+}
+/* Keep the canvas usable on short landscape screens without reducing touch targets. */
+@media (height <= 480px) {
+  .gift-display {
+    padding: 8px;
+    gap: 4px;
+  }
+  .gift-display-pagination {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .gift-display-pagination :deep(.ant-btn) {
+    min-height: 44px;
+  }
 }
 @media (width <= 600px) {
   .gift-display {
@@ -172,11 +215,18 @@ onBeforeUnmount(() =>
   }
   .gift-display-controls {
     justify-content: center;
-    gap: 6px;
+    gap: var(--space-1);
   }
-  .gift-display-controls > span {
+  .gift-display-status {
+    min-height: 24px;
+    justify-content: center;
+  }
+  .gift-display-pagination {
+    justify-content: center;
     width: 100%;
-    text-align: center;
+  }
+  .gift-display-pagination :deep(.ant-btn) {
+    min-height: 44px;
   }
 }
 </style>

@@ -53,7 +53,7 @@ test('invalid base address stays in the field and a valid relative address saves
   expect((await saved).postDataJSON()).toEqual([
     {
       scope: 'front',
-      properties: { title: 'ProtoBridge', headerTheme: 'light', showRecordNumber: false },
+      properties: { title: '电子礼簿', headerTheme: 'light', showRecordNumber: false },
     },
     { scope: 'amap', properties: { webKey: '', apiKey: '', secretKey: '' } },
     { scope: 'paths', properties: { 'base-path': '/api' } },
@@ -177,7 +177,7 @@ test('ICO uses original multipart bytes and server errors never erase the previo
   expect((await saved).postDataJSON()).toContainEqual({
     scope: 'front',
     properties: {
-      title: 'ProtoBridge',
+      title: '电子礼簿',
       headerTheme: 'light',
       showRecordNumber: false,
       ico: '/api/uploaded-original.ico',

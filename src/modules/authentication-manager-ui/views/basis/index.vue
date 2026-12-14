@@ -54,7 +54,7 @@ async function validatePath(_rule: unknown, value: unknown) {
 </script>
 <template>
   <page-container :title="t('system.basis')"
-    ><div class="panel">
+    ><div class="basis-settings panel">
       <load-state
         :loading="state.resource.loading.value"
         :error="state.resource.error.value"
@@ -73,7 +73,7 @@ async function validatePath(_rule: unknown, value: unknown) {
           @finish="state.save"
         >
           <div class="basis-columns">
-            <div>
+            <div class="basis-general">
               <a-form-item
                 :label="t('system.title')"
                 :name="['front', 'title']"
@@ -107,7 +107,11 @@ async function validatePath(_rule: unknown, value: unknown) {
                 :label="t('system.recordNumber')"
                 :name="['front', 'recordNumber']"
                 :rules="[
-                  { required: true, whitespace: true, message: t('configuration.recordRequired') },
+                  {
+                    required: true,
+                    whitespace: true,
+                    message: t('configuration.recordRequired'),
+                  },
                 ]"
                 ><a-input v-model:value="front.recordNumber"
               /></a-form-item>
@@ -120,6 +124,8 @@ async function validatePath(_rule: unknown, value: unknown) {
               <a-form-item :label="t('system.copyright')" :name="['front', 'copyright']"
                 ><a-input v-model:value="front.copyright"
               /></a-form-item>
+            </div>
+            <div class="basis-branding">
               <a-row :gutter="24"
                 ><a-col :xs="24" :sm="12"
                   ><a-form-item :label="t('system.logo')"
@@ -132,15 +138,16 @@ async function validatePath(_rule: unknown, value: unknown) {
                       v-model="front.ico as string"
                       kind="ico" /></a-form-item></a-col
               ></a-row>
+              <a-form-item :label="t('system.background')" :name="['front', 'background']"
+                ><branding-upload v-model="front.background as string" kind="background"
+              /></a-form-item>
             </div>
-            <a-form-item :label="t('system.background')" :name="['front', 'background']"
-              ><branding-upload v-model="front.background as string" kind="background"
-            /></a-form-item>
           </div>
           <permission-button
             :permission="systemPermissions.basis.update"
             type="primary"
             html-type="submit"
+            class="basis-save"
             :loading="state.task.busy.value"
             >{{ t('common.save') }}</permission-button
           >
@@ -162,17 +169,45 @@ async function validatePath(_rule: unknown, value: unknown) {
   >
 </template>
 <style scoped>
+.basis-settings {
+  width: 100%;
+}
 .basis-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+  gap: var(--space-8);
+}
+.basis-general,
+.basis-branding {
+  min-width: 0;
+}
+.basis-branding {
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--color-border);
+}
+.basis-save {
+  min-width: 112px;
+  margin-top: var(--space-2);
 }
 .basis-version {
-  margin-top: 24px;
+  margin-top: var(--space-8);
+  color: var(--color-muted);
+  background: var(--color-surface-secondary);
+  border-color: var(--color-border);
 }
-@media (width <= 900px) {
+@media (width <= 960px) {
   .basis-columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .basis-branding {
+    padding: var(--space-6) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+@media (width <= 640px) {
+  .basis-save {
+    width: 100%;
   }
 }
 </style>

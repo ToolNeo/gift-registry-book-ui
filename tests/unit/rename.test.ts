@@ -17,6 +17,7 @@ it('renames product/package/image/storage identity while preserving API configur
       copyFileSync(file, join(dir, file))
     const initialProject = JSON.parse(readFileSync(join(dir, 'project.config.json'), 'utf8')) as {
       imageName: string
+      storageNamespace: string
     }
     const composeTemplate = [
       'services:',
@@ -42,7 +43,7 @@ it('renames product/package/image/storage identity while preserving API configur
       imageName: string
     }
     expect(project.storageNamespace).toBe('new-product')
-    expect(project.legacyNamespaces).toContain('proto-bridge-ui')
+    expect(project.legacyNamespaces).toContain(initialProject.storageNamespace)
     expect(project.displayName).toBe('New title')
     expect(project.imageName).toBe('new-product')
     expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).name).toBe('new-product')

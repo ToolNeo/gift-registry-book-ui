@@ -44,13 +44,17 @@ async function logout() {
 <template>
   <div
     class="pro-layout"
-    :class="{ 'pro-layout-collapsed': collapsed && showSidebar, 'pro-layout-full': !showSidebar }"
+    :class="{
+      'pro-layout-collapsed': collapsed && showSidebar,
+      'pro-layout-full': !showSidebar,
+    }"
   >
+    <a class="pro-skip-link" href="#pro-main">{{ t('layout.skipToContent') }}</a>
     <header
       class="pro-global-header"
       :class="{ 'pro-header-dark': branding.front.headerTheme === 'dark' }"
     >
-      <router-link to="/" class="pro-brand"
+      <router-link to="/" class="pro-brand" :title="branding.title"
         ><img :src="branding.images.logo" alt="" class="pro-logo" /><span>{{
           branding.title
         }}</span></router-link
@@ -77,10 +81,13 @@ async function logout() {
           }}</span></a-button
         >
         <a-dropdown :trigger="['click']"
-          ><a-button type="text" class="pro-user"
+          ><a-button
+            type="text"
+            class="pro-user"
+            :aria-label="session.user?.name || t('layout.profile')"
             ><a-avatar :size="24" :src="session.user?.avatar"
               ><template #icon><user-outlined /></template></a-avatar
-            ><span>{{ session.user?.name }}</span></a-button
+            ><span class="pro-user-name">{{ session.user?.name }}</span></a-button
           >
           <template #overlay
             ><a-menu
@@ -108,17 +115,19 @@ async function logout() {
         type="text"
         class="pro-sider-trigger"
         :aria-label="t(collapsed ? 'layout.expand' : 'layout.collapse')"
+        :aria-expanded="!collapsed"
         @click="collapsed = !collapsed"
         ><menu-unfold-outlined v-if="collapsed" /><menu-fold-outlined v-else
       /></a-button>
     </aside>
-    <main class="pro-main">
+    <main id="pro-main" class="pro-main" tabindex="-1">
       <div class="pro-breadcrumb">
         <a-button
           v-if="showSidebar"
           type="text"
           class="pro-mobile-trigger"
           :aria-label="t('layout.openMenu')"
+          :aria-expanded="mobileOpen"
           @click="mobileOpen = true"
           ><menu-outlined /></a-button
         ><a-breadcrumb
@@ -134,7 +143,7 @@ async function logout() {
       v-model:open="mobileOpen"
       placement="left"
       :title="navigation.root?.title"
-      :width="280"
+      :width="'min(296px, calc(100vw - 24px))'"
       ><nav :aria-label="t('layout.secondary')">
         <a-menu
           v-model:open-keys="openKeys"

@@ -14,7 +14,7 @@ export default defineConfig(async ({ mode, command }) => {
     base: env.VITE_PUBLIC_PATH || '/',
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     server: {
-      port: 5173,
+      port: 5174,
       strictPort: true,
       proxy:
         mode === 'mock'

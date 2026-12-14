@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineOptions({ name: 'UsersView' })
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import {
   InputPassword as AInputPassword,
   Form as AForm,
@@ -30,6 +30,7 @@ import UserEditor from '@/modules/authentication-manager-ui/views/user/component
 import PageContainer from '@/shared/components/PageContainer.vue'
 import QueryTable from '@/shared/components/QueryTable.vue'
 import PermissionButton from '@/shared/components/PermissionButton.vue'
+import type { ManagedUser } from '@/modules/authentication-manager-ui/types/user'
 const { t } = useI18n()
 const {
   list,
@@ -54,6 +55,28 @@ const {
   loadOptions,
   editorSession,
 } = useUsers()
+let editorTrigger: HTMLElement | undefined
+let editorClosed = false
+// Loading options temporarily disables the invoker, before AntD can remember its focus.
+async function editFromAction(user?: ManagedUser) {
+  editorTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+  editorClosed = false
+  await edit(user)
+  if (!open.value) restoreEditorFocus()
+}
+function restoreEditorFocus() {
+  editorClosed = true
+  if (open.value || task.busy.value) return
+  if (editorTrigger?.isConnected) editorTrigger.focus({ preventScroll: true })
+  editorTrigger = undefined
+}
+watch(
+  task.busy,
+  (busy) => {
+    if (!busy && editorClosed) restoreEditorFocus()
+  },
+  { flush: 'post' },
+)
 const { openRelated, relatedError, retryRelated } = useRelatedRecord(
   loadOptions,
   (kind, id) => {
@@ -126,7 +149,7 @@ const fields = computed(() => [
           :permission="p.users.add"
           type="primary"
           :disabled="task.busy.value"
-          @click="edit()"
+          @click="editFromAction()"
           >{{ t('common.add') }}</permission-button
         >
       </template>
@@ -148,7 +171,7 @@ const fields = computed(() => [
             :icon="EditOutlined"
             :permission="p.users.edit"
             :disabled="task.busy.value"
-            @action="edit(record)"
+            @action="editFromAction(record)"
           />
           <action-button
             :label="t(enabled(record.status) ? 'common.disabled' : 'common.enabled')"
@@ -188,6 +211,8 @@ const fields = computed(() => [
       :title="t(form.id ? 'common.edit' : 'common.add')"
       :footer="null"
       :mask-closable="false"
+      :focus-trigger-after-close="false"
+      :after-close="restoreEditorFocus"
       ><a-button v-if="relatedError" @click="retryRelated">{{ t('common.retry') }}</a-button
       ><user-editor
         v-model:model="form"

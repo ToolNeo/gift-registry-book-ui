@@ -39,34 +39,48 @@ watch([allowed, blocked], ([permitted, disabled]) => {
         :disabled="!confirm || blocked"
         @confirm="act"
       >
-        <a-button
-          class="action-button"
-          type="text"
-          :aria-label="label"
-          :danger="danger"
-          :disabled="blocked"
-          :loading="loading"
-          @click="click"
-        >
-          <template #icon><component :is="icon" /></template>
-        </a-button>
+        <!-- A stable native trigger prevents AntD's disabled-button wrapper from replacing the button. -->
+        <span class="action-button-anchor">
+          <a-button
+            class="action-button"
+            type="text"
+            :aria-label="label"
+            :danger="danger"
+            :disabled="blocked"
+            :loading="loading"
+            @click="click"
+          >
+            <template #icon><component :is="icon" /></template>
+          </a-button>
+        </span>
       </a-popconfirm>
     </span>
   </a-tooltip>
 </template>
 
 <style scoped>
+.action-button-anchor {
+  display: inline-flex;
+}
 .action-button-trigger {
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   white-space: nowrap;
 }
 .action-button {
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
   padding: 0;
   white-space: nowrap;
+}
+@media (width <= 640px) {
+  .action-button-trigger,
+  .action-button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
 }
 </style>

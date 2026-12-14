@@ -188,17 +188,19 @@ onMounted(async () => {
 <style scoped>
 .department-workspace {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(220px, 264px) minmax(0, 1fr);
+  gap: var(--space-6);
 }
 .department-tree {
   min-width: 0;
-  max-height: calc(100vh - 220px);
-  overflow-y: auto;
+  max-height: calc(100dvh - 220px);
+  padding-right: var(--space-6);
+  overflow: auto;
+  border-right: 1px solid var(--color-border);
 }
 .department-add {
   width: 100%;
-  margin: 12px 0;
+  margin: var(--space-3) 0 var(--space-4);
 }
 .department-content {
   min-width: 0;
@@ -207,18 +209,26 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-2);
 }
 .department-node > span {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .department-node :deep(.ant-btn) {
-  padding: 2px 4px;
+  padding-inline: 4px;
 }
-@media (width <= 900px) {
+@media (width <= 960px) {
   .department-workspace {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .department-tree {
+    max-height: 320px;
+    padding: 0 0 var(--space-6);
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
   }
 }
 </style>

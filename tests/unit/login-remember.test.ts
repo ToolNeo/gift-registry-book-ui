@@ -5,6 +5,7 @@ import { createPinia } from "pinia";
 import { createMemoryHistory, createRouter } from "vue-router";
 import { useLogin } from "@/modules/authentication-manager-ui/views/auth/hooks/useLogin";
 import { token } from "@/shared/auth/token";
+import { config } from "@/shared/config";
 import { ApiError } from "@/shared/api/errors";
 import { useSession } from "@/app/stores/session";
 
@@ -93,7 +94,7 @@ describe("remember me login flow", () => {
       });
       expect(api.login.mock.calls[0]?.[0]).not.toHaveProperty("rememberMe");
       expect(token.getRemembered()).toBe(rememberMe ? "backend-token" : null);
-      expect(localStorage.getItem("proto-bridge-ui:token")).toBe(
+      expect(localStorage.getItem(`${config.storageNamespace}:token`)).toBe(
         rememberMe ? null : "backend-token",
       );
       expect(state.form.password).toBe("");

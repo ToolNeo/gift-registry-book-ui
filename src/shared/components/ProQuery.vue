@@ -95,6 +95,7 @@ function apply(query: QueryDraft) {
   container: query-panel / inline-size;
   min-width: 0;
   padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
 }
 .query-layout {
   display: grid;
@@ -129,7 +130,7 @@ function apply(query: QueryDraft) {
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
-  min-height: 32px;
+  min-height: 36px;
   margin-left: auto;
   padding-right: 0;
   white-space: normal;

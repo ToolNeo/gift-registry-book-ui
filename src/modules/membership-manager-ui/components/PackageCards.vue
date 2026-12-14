@@ -6,15 +6,21 @@ defineProps<{ packages: MembershipPackage[] }>()
 const { t } = useI18n()
 </script>
 <template>
-  <ul class="membership-packages">
-    <li
-      v-for="item in packages"
-      :key="item.id"
-      class="membership-package"
-      :data-period="item.id"
-    >
-      <div class="membership-package-heading">
-        <h3>{{ t(`membership.${item.id}`) }}</h3>
+  <div class="membership-package-grid">
+    <ul class="membership-packages">
+      <li
+        v-for="item in packages"
+        :key="item.id"
+        class="membership-package"
+        :data-period="item.id"
+      >
+        <div class="membership-package-heading">
+          <h3>{{ t(`membership.${item.id}`) }}</h3>
+        </div>
+        <strong class="membership-package-price"
+          ><span class="membership-package-currency">¥</span
+          ><span>{{ (item.priceCents / 100).toFixed(2) }}</span></strong
+        >
         <span
           class="membership-package-term"
           :aria-label="`${t('membership.validity')} ${t('membership.duration', { days: item.days })}`"
@@ -22,15 +28,14 @@ const { t } = useI18n()
           <calendar-outlined aria-hidden="true" />
           {{ t('membership.duration', { days: item.days }) }}
         </span>
-      </div>
-      <strong class="membership-package-price"
-        ><span class="membership-package-currency">¥</span
-        ><span>{{ (item.priceCents / 100).toFixed(2) }}</span></strong
-      >
-    </li>
-  </ul>
+      </li>
+    </ul>
+  </div>
 </template>
 <style scoped>
+.membership-package-grid {
+  container-type: inline-size;
+}
 .membership-packages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -41,84 +46,75 @@ const { t } = useI18n()
 }
 .membership-package {
   --package-tint: 4%;
-
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
   min-width: 0;
-  overflow: hidden;
-  background: var(--color-surface);
+  padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-}
-.membership-package[data-period='WEEK'] {
-  --package-tint: 7%;
-}
-.membership-package[data-period='MONTH'] {
-  --package-tint: 10%;
-}
-.membership-package[data-period='QUARTER'] {
-  --package-tint: 13%;
-}
-.membership-package-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
   background: color-mix(
     in srgb,
     var(--color-primary) var(--package-tint),
     var(--color-surface)
   );
-  border-bottom: 1px solid var(--color-border);
+}
+.membership-package[data-period='WEEK'] {
+  --package-tint: 5%;
+}
+.membership-package[data-period='MONTH'] {
+  --package-tint: 7%;
+}
+.membership-package[data-period='QUARTER'] {
+  --package-tint: 9%;
+}
+.membership-package-heading {
+  min-width: 0;
 }
 .membership-package h3 {
   margin: 0;
-  font-size: 18px;
+  color: var(--color-text);
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .membership-package-price {
   display: flex;
   align-items: baseline;
   gap: var(--space-1);
-  margin: var(--space-6);
-  color: var(--color-primary);
-  font-size: 32px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(28px, 3.5cqi, 36px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
   line-height: 1.25;
   white-space: nowrap;
 }
 .membership-package-currency {
-  color: var(--color-text);
-  font-size: 18px;
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .membership-package-term {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  color: var(--color-muted);
   font-size: var(--text-small);
   line-height: 1.5;
 }
-@media (width <= 960px) {
+@container (width <= 720px) {
   .membership-packages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-@media (width <= 480px) {
-  .membership-package-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-4);
-  }
-  .membership-package-price {
-    margin: var(--space-4);
-    font-size: 28px;
+  .membership-package {
+    padding: var(--space-4);
   }
 }
-@media (width <= 360px) {
+@container (width <= 280px) {
   .membership-packages {
     grid-template-columns: minmax(0, 1fr);
   }

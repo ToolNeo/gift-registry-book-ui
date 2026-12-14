@@ -269,7 +269,7 @@ onBeforeUnmount(() => {
   height: 112px;
   display: grid;
   place-items: center;
-  background: var(--color-bg-layout);
+  background: var(--color-surface-secondary);
   border-radius: 50%;
   overflow: hidden;
   font-size: 48px;
@@ -301,7 +301,7 @@ onBeforeUnmount(() => {
   max-width: 100%;
   margin: 16px auto;
   border-radius: 50%;
-  background: var(--color-bg-layout);
+  background: var(--color-surface-secondary);
 }
 .avatar-size {
   display: flex;

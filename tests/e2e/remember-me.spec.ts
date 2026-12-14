@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { rememberCookieName as cookieName, tokenKey } from './system-helpers'
 
 const origin = 'http://127.0.0.1:5187'
-const cookieName = 'proto-bridge-ui-remember-token'
 async function signIn(page: Page, rememberMe: boolean, password = 'test-login-password') {
   await page.getByLabel('用户名', { exact: true }).fill('admin')
   await page.getByLabel('密码', { exact: true }).fill(password)
@@ -30,16 +30,14 @@ test('ordinary login retains its lifetime/storage policy and a failed remembered
   })
   await expect(page.getByRole('heading', { name: '原型项目', exact: true })).toBeVisible()
   expect(await rememberedCookie(context)).toBeUndefined()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBe(
-    'mock-admin',
-  )
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBe('mock-admin')
   await page.locator('.pro-user').click()
   await page.getByRole('menuitem', { name: /退出$/ }).click()
   await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible()
   expect(await signIn(page, true, 'wrong')).toMatchObject({ expires: -1 })
   await expect(page.getByText('Invalid credentials')).toBeVisible()
   expect(await rememberedCookie(context)).toBeUndefined()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })
 
 test('cookie-only browser reopening restores a verified session and keeps anonymous APIs free of credentials', async ({
@@ -64,7 +62,7 @@ test('cookie-only browser reopening restores a verified session and keeps anonym
   })
   expect(cookie!.expires).toBeGreaterThan(Date.now() / 1000 + 399 * 86400)
   expect(cookie!.expires).toBeLessThanOrEqual(Date.now() / 1000 + 400 * 86400 + 2)
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
   const reopened = await browser.newContext({
     baseURL: String(testInfo.project.use.baseURL),
     storageState: { cookies: [cookie!], origins: [] },
@@ -84,7 +82,7 @@ test('cookie-only browser reopening restores a verified session and keeps anonym
     expect(
       requests.find((request) => request.path === '/api/user/detail')?.headers['x-access-token'],
     ).toBe('mock-admin')
-    expect(await restored.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+    expect(await restored.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
     await restored.goto('share/open')
     await expect(restored.locator('iframe')).toBeVisible()
     const anonymous = requests.filter(
@@ -135,7 +133,7 @@ test('a current 401 removes the remembered cookie and legacy token instead of re
   await expect(page.getByText('Remembered session revoked')).toBeVisible()
   expect(await rememberedCookie(context)).toBeUndefined()
   expect(await page.evaluate(() => localStorage.getItem('X-Access-Token'))).toBeNull()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })
 
 test('HTTPS remembers the token with the Secure cookie attribute', async ({ page, context }) => {

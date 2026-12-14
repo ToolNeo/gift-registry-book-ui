@@ -62,11 +62,16 @@ function hasContent(name: 'toolbar' | 'filters') {
       :target="target"
       @search="emit('search', $event)"
     />
-    <div v-if="hasContent('filters')" class="query-table-filters"><slot name="filters" /></div>
+    <div v-if="hasContent('filters')" class="query-table-filters">
+      <slot name="filters" />
+    </div>
     <div class="query-table-toolbar">
-      <div v-if="hasContent('toolbar')" class="query-table-actions"><slot name="toolbar" /></div>
+      <div v-if="hasContent('toolbar')" class="query-table-actions">
+        <slot name="toolbar" />
+      </div>
       <a-button
         class="query-table-refresh"
+        type="text"
         :aria-label="t('common.refresh')"
         :loading="loading"
         @click="emit('refresh')"
@@ -95,9 +100,13 @@ function hasContent(name: 'toolbar' | 'filters') {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
+.query-table-filters {
+  min-width: 0;
+}
 .query-table-toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 .query-table-actions {
@@ -107,5 +116,6 @@ function hasContent(name: 'toolbar' | 'filters') {
 }
 .query-table-refresh {
   margin-left: auto;
+  color: var(--color-muted);
 }
 </style>

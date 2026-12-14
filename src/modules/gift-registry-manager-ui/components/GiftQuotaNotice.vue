@@ -69,8 +69,20 @@ const { t } = useI18n()
   flex-wrap: wrap;
 }
 .gift-quota-summary .ant-btn {
-  padding: 0;
-  height: auto;
+  min-height: 36px;
+  padding-inline: var(--space-2);
+}
+.gift-quota-counts span {
+  padding: var(--space-1) var(--space-2);
+  border-radius: 6px;
+  background: var(--color-surface-secondary);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+@media (width <= 640px) {
+  .gift-quota-summary .ant-btn {
+    min-height: 44px;
+  }
 }
 p {
   margin: var(--space-2) 0 0;

@@ -10,4 +10,14 @@ onMounted(() => {
   if (code) localStorage.setItem('wexin_code', code)
 })
 </script>
-<template><a-result status="success" :title="t('system.bindingCallback')" /></template>
+<template>
+  <main class="authorization-page">
+    <a-result
+      class="authorization-result"
+      status="success"
+      :title="t('system.bindingCallback')"
+    />
+  </main>
+</template>
+
+<style scoped src="./authorization.css"></style>

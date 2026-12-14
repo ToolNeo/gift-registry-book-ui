@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 
-: "${FRONTEND_IMAGE:?Set FRONTEND_IMAGE to the target image name and tag}"
-
+cd "$(dirname "$0")"
+image="${FRONTEND_IMAGE:-registry.vyide.com/gift-registry-book/gift-registry-book-ui:1.0.0}"
 pnpm run build
-docker build -t "$FRONTEND_IMAGE" .
-docker push "$FRONTEND_IMAGE"
+docker build -t "$image" .
+docker push "$image"

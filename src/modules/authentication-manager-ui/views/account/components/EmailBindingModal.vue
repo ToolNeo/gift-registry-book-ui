@@ -130,19 +130,24 @@ function cancel() {
 <style scoped>
 .email-code-control {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   min-width: 0;
 }
 .email-code-control > .ant-input {
+  flex: 1 1 7rem;
   min-width: 0;
+}
+.email-code-control > .ant-btn {
+  flex: 1 1 8.25rem;
+  min-height: 44px;
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  white-space: normal;
+  line-height: 1.4;
 }
 .email-binding-actions {
   display: flex;
   justify-content: flex-end;
-}
-@media (width <= 30rem) {
-  .email-code-control {
-    flex-wrap: wrap;
-  }
 }
 </style>

@@ -1,0 +1,251 @@
+{
+  "title": "选择「在线礼簿」登录页视觉世界",
+  "question": "本次按 Impeccable 流程生成了 1 个随机指定方向（端砚松烟）、1 个高匹配推荐（粉墙影壁）与 2 个强竞争跨界方案。请选择要落地的方向，或点击重抽 / 微调。",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "端砚松烟 · Duan Inkstone Slate",
+      "kicker": "THE ROLL",
+      "lineage": "徽墨松烟与端砚石纹（夜间宴席/室内低眩光礼台）",
+      "thesis": "沉静深邃的端砚青黑石面与温润哑光香槟铜，让婚丧寿乔的记账礼台在任何光线下都稳重无眩光。",
+      "palette": [
+        "#13171d",
+        "#1c222b",
+        "#c8a265",
+        "#f1ede6",
+        "#8d99a8"
+      ],
+      "materials": [
+        "端砚青黑石面",
+        "哑光香槟黄铜",
+        "微刻石棱倒角"
+      ],
+      "viewport": "全屏深青黑石纹肌理铺底，左上品牌徽章与右上极简语言胶囊分列；中央悬浮微棱端砚卡片承载登录/注册/找回密码，香槟金仅用于主按钮与输入焦点。",
+      "risk": "深色界面与当前浅色管理后台切换时对比明显，需要克制的表面层次避免显得压抑。",
+      "raised": [
+        {
+          "from": "ikeda-datamatics",
+          "raise": "全屏彻底沉浸于端砚深色场域，不退回灰白安全框，并对验证码与倒计时启用等宽数字对齐。"
+        },
+        {
+          "from": "vernacular-ephemera-cassette-j-card",
+          "raise": "登录、注册、找回密码在同一张定界卡片内以清晰的翻页感切换，消除弹窗割裂。"
+        },
+        {
+          "from": "wayfinding-cartography-signage-terminal-yellow-wayfinding",
+          "raise": "将配置异常重试、邮件投递状态与返回登录路径以单线清晰导视呈现，杜绝歧义提示。"
+        },
+        {
+          "from": "pop-culture-shelf-doujin-event-catalog",
+          "raise": "严格单点强调纪律：哑光香槟金仅授予主提交按钮、聚焦态与徽章书签，其余边界全部退居克制石纹。"
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "粉墙影壁 · Huizhou Courtyard Plaster",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "徽派粉墙灰泥与青砖影壁（中式门庭迎客界面）",
+      "thesis": "以阳光漫射的温润灰泥粉墙与青砖墨灰构筑门庭秩序，不偏喜不偏素，像家宅影壁一样端庄迎客。",
+      "palette": [
+        "#f3f0ea",
+        "#fcfbf8",
+        "#252b31",
+        "#9c723e",
+        "#636c74"
+      ],
+      "materials": [
+        "日光石灰粉墙",
+        "窑烧青砖黛灰",
+        "细铜门槛饰线"
+      ],
+      "viewport": "全屏日光粉墙肌理与极克制的影壁建筑光影边界，中央阶梯描边素白登录卡，青砖黛灰主按钮配细铜焦点线。",
+      "risk": "暖白浅色卡片在效率工具中较为常见，需依靠精准的建筑留白、青砖色温与门槛线细节拉开质感。",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-dense",
+      "kind": "challenger",
+      "catalogId": "japanese-high-density-web",
+      "label": "极简格册 · Crisp Hairline Registry Sheet",
+      "verdict": "competitive",
+      "lineage": "当代日式高密度精细网格与细线目录系统",
+      "thesis": "用极细边界、紧凑中文字阶与卡片顶部状态切换条，把登录、注册、找回密码压缩为一眼扫清的高效凭证页。",
+      "palette": [
+        "#f7f8fa",
+        "#ffffff",
+        "#15181c",
+        "#b53a32",
+        "#d5dbe3"
+      ],
+      "materials": [
+        "1px 精印细线格",
+        "紧凑黑体字阶",
+        "朱印顶标指示条"
+      ],
+      "viewport": "干净浅灰细线网格铺满全屏，中央精印白卡带顶部三态标签栏与紧密表单韵律，少量朱印红仅标示当前态与主操作。",
+      "case": "操作清晰度极强，7 字段注册与重置密码也能一屏扫清；在跨丧事场景的通用庄重感上略逊于端砚松烟。",
+      "risk": "若细线和强调色控制不克制，容易显得像工具型门户或偏喜庆。",
+      "html": ".impeccable/mocks/decision/challenger-dense.html",
+      "comp": ".impeccable/mocks/decision/challenger-dense.png",
+      "hero": "https://impeccable.style/worlds/cards/japanese-high-density-web-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/japanese-high-density-web.webp"
+    },
+    {
+      "id": "challenger-grid",
+      "kind": "challenger",
+      "catalogId": "crouwel-grid-specimen",
+      "label": "模数格网 · Modular Construction Grid",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel 显性构图网格与现代档案制图美学",
+      "thesis": "以极淡显性制图格网统领全屏秩序，让表单控件严格对齐模数格线，并与后台蓝色体系无缝衔接。",
+      "palette": [
+        "#f5f7fb",
+        "#ffffff",
+        "#1b3d63",
+        "#dce4ef",
+        "#586a7e"
+      ],
+      "materials": [
+        "显性制图细格网",
+        "普鲁士深蓝面块",
+        "现代几何无衬线"
+      ],
+      "viewport": "全屏淡蓝灰建筑制图格网为底，中央高对比白卡锚定于网格交点，顶部普鲁士蓝结构色带明确区分表单状态。",
+      "case": "结构秩序与后台视觉衔接非常流畅；情感温度与中式礼簿文化辨识度稍偏理性冷静。",
+      "risk": "若格网对比过重会喧宾夺主，必须保持极轻的纸面制图线质感。",
+      "html": ".impeccable/mocks/decision/challenger-grid.html",
+      "comp": ".impeccable/mocks/decision/challenger-grid.png",
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/crouwel-grid-specimen.webp"
+    },
+    {
+      "id": "challenger-ikeda",
+      "kind": "challenger",
+      "catalogId": "ikeda-datamatics",
+      "label": "Data-Sublime Field",
+      "verdict": "declined",
+      "lineage": "纯黑白高频条码场域与等宽数据阵列",
+      "thesis": "零灰阶纯黑白条码竖纹与等宽数字阵列构成极端理性的认证场域。",
+      "palette": [
+        "#000000",
+        "#ffffff"
+      ],
+      "materials": [
+        "纯黑白条码竖纹",
+        "等宽数字表格"
+      ],
+      "viewport": "纯黑条码边缘夹持高反差纯白登录区，零缓冲过渡。",
+      "risk": "纯黑白高频视觉在家庭礼簿语境下显得冰冷刺眼，且缺乏层级缓冲。",
+      "case": "受众共鸣与表单温和度均不适配人情往来记账场景。",
+      "kept": "吸收其全屏彻底沉浸的底色决心与等宽数字对齐纪律。",
+      "hero": "https://impeccable.style/worlds/cards/ikeda-datamatics-hero.webp"
+    },
+    {
+      "id": "challenger-cassette",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-cassette-j-card",
+      "label": "Cassette J-Card",
+      "verdict": "declined",
+      "lineage": "手写圆珠笔磁带内页与 A/B 双面折叠卡",
+      "thesis": "以折叠横线纸卡与 A/B 翻面隐喻切换登录与注册表单。",
+      "palette": [
+        "#ffffff",
+        "#1f4ea8",
+        "#6e7580",
+        "#c93a2b"
+      ],
+      "materials": [
+        "圆珠笔手写体",
+        "横线折页卡片"
+      ],
+      "viewport": "横线内页卡居于画面中央，顶部模仿磁带脊标区分表单面。",
+      "risk": "怀旧音乐载体与严肃礼簿记账脱节，横线与手写体降低移动可读性。",
+      "case": "受众认同度与表单可读性双项均弱于端砚松烟。",
+      "kept": "吸收其同卡内清晰切换多视图、避免弹出遮罩的翻面逻辑。",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card-hero.webp"
+    },
+    {
+      "id": "challenger-wayfinding",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding",
+      "label": "Terminal Yellow Wayfinding",
+      "verdict": "declined",
+      "lineage": "国际机场高饱和黄底黑字导向牌系统",
+      "thesis": "用高饱和黄黑导向带把登录与找回密码做成零犹豫的决策路标。",
+      "palette": [
+        "#f7c600",
+        "#111111",
+        "#ffffff"
+      ],
+      "materials": [
+        "高饱和导向黄板",
+        "黑底白象形标"
+      ],
+      "viewport": "顶部醒目黄黑导航带叠加功能型登录区，突出下一步指令。",
+      "risk": "交通警示黄在礼簿及追思场景下过于跳脱，易引发错误焦虑。",
+      "case": "情绪氛围与使用场景严重冲突，不适合家庭礼金入口。",
+      "kept": "吸收其错误恢复、重试与邮件状态单线清晰导视的克制结构。",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp"
+    },
+    {
+      "id": "challenger-catalog",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-doujin-event-catalog",
+      "label": "Event Circle Catalog",
+      "verdict": "declined",
+      "lineage": "单色新闻纸印制编号摊位网格目录",
+      "thesis": "以单墨新闻纸与编号方格隐喻礼簿索引清单。",
+      "palette": [
+        "#ebe7df",
+        "#181818",
+        "#8b4513"
+      ],
+      "materials": [
+        "灰调新闻纸",
+        "编号缩略方格"
+      ],
+      "viewport": "满版灰调新闻纸与细密方格底纹承托单色登录框。",
+      "risk": "廉价纸感与漫展目录语言会削弱礼簿记录的庄重与长久留存感。",
+      "case": "文化语境与清晰度均不符合在线礼簿产品定位。",
+      "kept": "吸收其单色主体搭配唯一功能点缀色的克制用色原则。",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-doujin-event-catalog-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "标准中后台登录 · Category Standard",
+    "thesis": "沿用标准 Ant Design 蓝白中后台视觉，零学习成本、与现有管理端无缝统一。",
+    "palette": [
+      "#f5f7fa",
+      "#ffffff",
+      "#1677ff",
+      "#1f2329"
+    ],
+    "materials": [
+      "浅灰白净面",
+      "标准卡片投影"
+    ],
+    "viewport": "浅蓝灰极简渐变铺底，居中标准白色登录卡片与 `#1677ff` 主按钮。",
+    "risk": "极度稳妥但辨识度平淡，与同类通用管理后台几乎没有区分。",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}

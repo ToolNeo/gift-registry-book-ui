@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { login } from './system-helpers'
+import { login, tokenKey } from './system-helpers'
 test.beforeEach(async ({ request }) => {
   await request.post('http://127.0.0.1:5187/__test/reset')
 })
@@ -43,5 +43,5 @@ test('personal center profile edit and password change', async ({ page }) => {
     newPassword: 'Newpassword123',
   })
   await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })

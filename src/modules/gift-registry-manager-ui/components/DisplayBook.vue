@@ -43,7 +43,9 @@ function fitText() {
     if (!text) continue
     text.style.fontSize = ''
     const style = getComputedStyle(box)
-    // Fractional layout sizes avoid rejecting text that fits within a subpixel cell.
+    const vertical = getComputedStyle(text).writingMode.startsWith('vertical')
+    // Single vertical columns need a pixel of room for integer scroll rounding.
+    // Wrapping headings keep their full block width, which font size cannot shrink.
     const width =
       parseFloat(style.width) -
       parseFloat(style.borderLeftWidth) -
@@ -56,16 +58,22 @@ function fitText() {
       parseFloat(style.borderBottomWidth) -
       parseFloat(style.paddingTop) -
       parseFloat(style.paddingBottom)
-    if (width <= 0 || height <= 0) continue
+    const fitWidth = vertical
+      ? Math.min(width, box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)) - 1
+      : width
+    const fitHeight = vertical
+      ? Math.min(height, box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) - 1
+      : height
+    if (fitWidth <= 0 || fitHeight <= 0) continue
     let low = 0.25
     let high = parseFloat(getComputedStyle(text).fontSize)
     const fits = () => {
       const textStyle = getComputedStyle(text)
       return (
-        parseFloat(textStyle.width) <= width + 0.1 &&
-        parseFloat(textStyle.height) <= height + 0.1 &&
-        text.scrollWidth <= width + 1 &&
-        text.scrollHeight <= height + 1
+        parseFloat(textStyle.width) <= fitWidth + (vertical ? 0 : 0.1) &&
+        parseFloat(textStyle.height) <= fitHeight + (vertical ? 0 : 0.1) &&
+        text.scrollWidth <= (vertical ? Math.floor(fitWidth) : fitWidth + 1) &&
+        text.scrollHeight <= (vertical ? Math.floor(fitHeight) : fitHeight + 1)
       )
     }
     if (fits()) continue
@@ -496,6 +504,10 @@ onBeforeUnmount(() => {
   border-right: 1px solid var(--book-rule);
 }
 .gift-book-label {
+  /* Keep the ceremony label in one vertical column; fitText owns any shrinking. */
+  flex: none;
+  height: max-content;
+  white-space: nowrap;
   writing-mode: vertical-rl;
   text-orientation: upright;
   font-size: clamp(20px, 1.7vw, 28px);

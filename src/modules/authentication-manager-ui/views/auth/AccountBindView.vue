@@ -37,7 +37,7 @@ onMounted(
 </script>
 <template>
   <page-container :title="t('system.thirdAccounts')"
-    ><div class="panel stack">
+    ><div class="account-binding panel stack">
       <a-alert v-if="task.error.value" type="error" :message="task.error.value" /><a-descriptions
         :column="1"
         ><a-descriptions-item v-for="(value, key) in data" :key="key" :label="String(key)">{{
@@ -49,3 +49,18 @@ onMounted(
     </div></page-container
   >
 </template>
+
+<style scoped>
+.account-binding {
+  max-width: 840px;
+}
+.account-binding > .ant-btn {
+  justify-self: start;
+  min-width: 112px;
+}
+@media (width <= 640px) {
+  .account-binding > .ant-btn {
+    width: 100%;
+  }
+}
+</style>

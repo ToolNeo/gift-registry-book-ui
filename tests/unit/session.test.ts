@@ -3,6 +3,7 @@ import { setActivePinia, createPinia } from 'pinia'
 import { useSession } from '@/app/stores/session'
 import { sessionApi } from '@/modules/authentication-manager-ui'
 import { token } from '@/shared/auth/token'
+import { config } from '@/shared/config'
 vi.mock('@/modules/authentication-manager-ui', () => ({
   sessionApi: {
     user: vi.fn(),
@@ -57,7 +58,7 @@ it('persists the backend credential only when requested and clears it even if lo
   vi.mocked(sessionApi.login).mockResolvedValue({ token: 'remembered' })
   await session.login({ username: 'user', password: 'password', expires: -1 }, { rememberMe: true })
   expect(token.getRemembered()).toBe('remembered')
-  expect(localStorage.getItem('proto-bridge-ui:token')).toBeNull()
+  expect(localStorage.getItem(`${config.storageNamespace}:token`)).toBeNull()
   vi.mocked(sessionApi.logout).mockRejectedValueOnce(new Error('offline'))
   await expect(session.logout()).rejects.toThrow('offline')
   expect(token.get()).toBeNull()

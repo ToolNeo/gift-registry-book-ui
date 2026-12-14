@@ -112,8 +112,9 @@ function change(term: Partial<QueryDraftTerm>) {
 </template>
 <style scoped>
 .query-row {
+  --query-action-size: 36px;
   display: grid;
-  grid-template-columns: 90px 130px 110px minmax(0, 1fr) 24px;
+  grid-template-columns: 90px 130px 110px minmax(0, 1fr) var(--query-action-size);
   align-items: start;
   gap: var(--space-4);
   min-width: 0;
@@ -124,7 +125,7 @@ function change(term: Partial<QueryDraftTerm>) {
 .query-row-label {
   display: flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 36px;
   color: var(--color-text);
 }
 .query-row > :deep(*) {
@@ -165,12 +166,12 @@ function change(term: Partial<QueryDraftTerm>) {
 }
 .query-remove-condition {
   justify-self: end;
-  width: 24px;
+  width: var(--query-action-size);
   padding: 0;
 }
 @container query-group (max-width: 519px) {
   .query-row:not(.query-row-compact) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--query-action-size);
   }
   .query-row:not(.query-row-compact) > .query-row-label,
   .query-row:not(.query-row-compact) > .query-row-relation {
@@ -199,6 +200,11 @@ function change(term: Partial<QueryDraftTerm>) {
   }
   .query-row-compact > :deep(.query-value-container) {
     grid-column: 1 / -1;
+  }
+}
+@media (width <= 640px) {
+  .query-row {
+    --query-action-size: 44px;
   }
 }
 </style>
