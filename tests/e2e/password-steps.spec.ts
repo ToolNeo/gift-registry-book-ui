@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { login } from './system-helpers'
+import { login, tokenKey } from './system-helpers'
 test.beforeEach(async ({ request }) => {
   await request.post('http://127.0.0.1:5187/__test/reset')
 })
@@ -72,7 +72,7 @@ test('password steps reject old failure, revalidate after back and preserve the 
   expect(finalWrites).toBe(1)
   releaseWrite()
   await expect(modal.getByText('最终旧密码校验失败', { exact: true })).toBeVisible()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeTruthy()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeTruthy()
   expect(saved).toEqual([
     {
       oldPassword: ' old again ',
@@ -103,7 +103,7 @@ test('password steps reject old failure, revalidate after back and preserve the 
     },
   ])
   expect(newChecks).toEqual([newer, newer, newer])
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })
 
 test('a cancelled old-password request cannot advance a reopened mobile password draft', async ({
@@ -145,5 +145,5 @@ test('a cancelled old-password request cannot advance a reopened mobile password
   await expect(modal.getByLabel('新密码', { exact: true })).toHaveCount(0)
   await expect(modal.getByText('迟到校验错误', { exact: true })).toHaveCount(0)
   await expect(modal.getByLabel('旧密码', { exact: true })).toBeEnabled()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeTruthy()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeTruthy()
 })

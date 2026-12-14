@@ -86,14 +86,14 @@ VITE_PUBLIC_PATH=/
 pnpm dev
 ```
 
-浏览器打开 `http://127.0.0.1:5173`。开发服务使用固定端口；如果端口已占用，可以用 `pnpm dev --port 5190` 指定其他端口。修改环境文件后需重新启动开发服务。
+浏览器打开 `http://127.0.0.1:5174`。开发服务使用固定端口；如果端口已占用，可以用 `pnpm dev --port 5190` 指定其他端口。修改环境文件后需重新启动开发服务。
 
 ### 前端配置
 
 | 变量                    | 默认值             | 用途                           |
 | ----------------------- | ------------------ | ------------------------------ |
 | `VITE_APP_BASE_API`     | `/api`             | 浏览器请求的 API 前缀          |
-| `VITE_API_PROXY_TARGET` | 以本地环境文件为准 | Vite 开发代理指向的后端地址    |
+| `VITE_API_PROXY_TARGET` | 以本地环境文件为准 | 后端源地址，不附加 `/api` 前缀 |
 | `VITE_PUBLIC_PATH`      | `/`                | 静态资源访问前缀               |
 | `VITE_TOKEN_KEY`        | `X-Access-Token`   | 管理接口认证请求头名称         |
 | `VITE_LANGUAGE_HEADER`  | `Accept-Language`  | 接口语言请求头名称             |
@@ -147,6 +147,8 @@ API_BASE_PATH=http://host.docker.internal:8080 \
 SERVER_NAME=gift.example.com \
 docker compose up -d --build
 ```
+
+运行 `build.sh` 会构建并推送前端镜像，可用 `FRONTEND_IMAGE` 覆盖目标。
 
 默认映射宿主机端口 `10008`。`API_BASE_PATH` 应填写容器能够访问的后端地址；`SERVER_NAME` 填写实际访问域名。HTTPS 可在外层反向代理配置。Vite 开发代理配置仅作用于开发服务，生产部署需单独配置 Nginx 代理。
 

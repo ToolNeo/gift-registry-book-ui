@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { login } from './system-helpers'
+import { login, tokenKey } from './system-helpers'
 
 test.beforeEach(async ({ request }) => {
   await request.post('http://127.0.0.1:5187/__test/reset')
@@ -374,7 +374,7 @@ test('mandatory profile failures remain retryable and rejected passwords never u
   await expect(modal.getByText('旧密码校验失败', { exact: true })).toBeVisible()
   await expect(modal.getByLabel('新密码', { exact: true })).toHaveCount(0)
   expect(updates).toEqual([])
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeTruthy()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeTruthy()
   await page.unroute('**/api/user/me/password/_validate')
   await modal.getByRole('button', { name: '下一步', exact: true }).click()
   await modal.getByLabel('新密码', { exact: true }).fill('Newpassword123')
@@ -407,5 +407,5 @@ test('mandatory profile failures remain retryable and rejected passwords never u
     code: '012345',
   })
   await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })

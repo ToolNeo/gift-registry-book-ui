@@ -54,7 +54,7 @@ export function resetSystem() {
     ],
   })
   settings = {
-    front: { title: 'ProtoBridge', headerTheme: 'light', showRecordNumber: false },
+    front: { title: '电子礼簿', headerTheme: 'light', showRecordNumber: false },
     amap: { webKey: '', apiKey: '', secretKey: '' },
     paths: { 'base-path': '/tools/' },
   }

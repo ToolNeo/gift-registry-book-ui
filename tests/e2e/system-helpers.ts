@@ -1,4 +1,9 @@
 import { expect, type Page } from '@playwright/test'
+import project from '../../project.config.json' with { type: 'json' }
+
+export const tokenKey = `${project.storageNamespace}:token`
+export const rememberCookieName = `${encodeURIComponent(project.storageNamespace)}-remember-token`
+
 export async function login(page: Page, expectedHeading = '原型项目') {
   await page.goto('login')
   await page.getByLabel('用户名', { exact: true }).fill('admin')

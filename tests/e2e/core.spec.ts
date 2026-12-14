@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { tokenKey } from './system-helpers'
 async function login(page: Page, user = 'admin') {
   await page.goto('login')
   await page.getByLabel('用户名', { exact: true }).fill(user)
@@ -25,7 +26,7 @@ test('login failures, session recovery, i18n and sign out', async ({ page }) => 
   await page.locator('.pro-user').click()
   await page.getByRole('menuitem', { name: 'Sign out' }).click()
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })
 test('project cards navigate from content and keyboard without leaking operation events', async ({
   page,
@@ -580,10 +581,10 @@ test('legacy hash links and expired session recover consistently', async ({ page
   await page.goto('./#/share/open')
   await expect(page.locator('iframe')).toBeVisible()
   await page.goto('login')
-  await page.evaluate(() => localStorage.setItem('proto-bridge-ui:token', 'expired'))
+  await page.evaluate((key) => localStorage.setItem(key, 'expired'), tokenKey)
   await page.goto('protohub/projects')
   await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible()
-  expect(await page.evaluate(() => localStorage.getItem('proto-bridge-ui:token'))).toBeNull()
+  expect(await page.evaluate((key) => localStorage.getItem(key), tokenKey)).toBeNull()
 })
 test('desktop and narrow public preview remain operable', async ({ page }, testInfo) => {
   for (const viewport of [
